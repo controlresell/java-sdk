@@ -39,7 +39,8 @@ import com.controlresell.sdk.generated.ApiClient;
 @JsonPropertyOrder({
   Me.JSON_PROPERTY_ID,
   Me.JSON_PROPERTY_USERNAME,
-  Me.JSON_PROPERTY_CURRENCY
+  Me.JSON_PROPERTY_CURRENCY,
+  Me.JSON_PROPERTY_LANGUAGE
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Me {
@@ -53,6 +54,9 @@ public class Me {
 
   public static final String JSON_PROPERTY_CURRENCY = "currency";
   private JsonNullable<String> currency = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_LANGUAGE = "language";
+  private JsonNullable<String> language = JsonNullable.<String>undefined();
 
   public Me() { 
   }
@@ -137,6 +141,38 @@ public class Me {
   }
 
 
+  public Me language(@jakarta.annotation.Nullable String language) {
+    this.language = JsonNullable.<String>of(language);
+    return this;
+  }
+
+  /**
+   * Get language
+   * @return language
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+  public String getLanguage() {
+        return language.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_LANGUAGE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<String> getLanguage_JsonNullable() {
+    return language;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_LANGUAGE)
+  public void setLanguage_JsonNullable(JsonNullable<String> language) {
+    this.language = language;
+  }
+
+  public void setLanguage(@jakarta.annotation.Nullable String language) {
+    this.language = JsonNullable.<String>of(language);
+  }
+
+
   /**
    * Return true if this Me object is equal to o.
    */
@@ -151,7 +187,8 @@ public class Me {
     Me me = (Me) o;
     return Objects.equals(this.id, me.id) &&
         Objects.equals(this.username, me.username) &&
-        equalsNullable(this.currency, me.currency);
+        equalsNullable(this.currency, me.currency) &&
+        equalsNullable(this.language, me.language);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -160,7 +197,7 @@ public class Me {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, username, hashCodeNullable(currency));
+    return Objects.hash(id, username, hashCodeNullable(currency), hashCodeNullable(language));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -177,6 +214,7 @@ public class Me {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    username: ").append(toIndentedString(username)).append("\n");
     sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
+    sb.append("    language: ").append(toIndentedString(language)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -234,6 +272,11 @@ public class Me {
     // add `currency` to the URL query string
     if (getCurrency() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%scurrency%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCurrency()))));
+    }
+
+    // add `language` to the URL query string
+    if (getLanguage() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%slanguage%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLanguage()))));
     }
 
     return joiner.toString();

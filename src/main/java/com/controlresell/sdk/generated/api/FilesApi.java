@@ -19,6 +19,7 @@ import com.controlresell.sdk.generated.Configuration;
 import com.controlresell.sdk.generated.Pair;
 
 import com.controlresell.sdk.generated.model.ErrorResponse;
+import com.controlresell.sdk.generated.model.FileImportRequest;
 import com.controlresell.sdk.generated.model.FileUpload;
 import com.controlresell.sdk.generated.model.FileUploadRequest;
 import com.controlresell.sdk.generated.model.ModelFile;
@@ -285,8 +286,142 @@ public class FilesApi {
   }
 
   /**
+   * Import a photo from a web address
+   * Stores in the seller&#39;s library a photo read from a public web address, for a program or an assistant that cannot send the bytes itself (&#x60;POST /files&#x60; then a &#x60;PUT&#x60;). The address is &#x60;https&#x60;, and public: an address of a private or internal network, credentials in it, or a redirection to such an address are refused; 3 redirections at most are followed, each checked again. One import at a time per seller: another one waits its turn, within the same 20 seconds. The photo is read in 20 seconds at most, 20 MiB at most, and must be a JPEG, PNG, WebP, HEIC or HEIF image by its bytes (the server&#39;s &#x60;Content-Type&#x60; is not trusted). The answer is the file, &#x60;CONFIRMED&#x60;: put its &#x60;id&#x60; in &#x60;photoIds&#x60; of &#x60;POST /items&#x60;, &#x60;PATCH /items/{id}&#x60; or &#x60;POST /items/analysis&#x60;. &#x60;filename&#x60; names it (1 to 255 characters); without it, the last segment of the address does. The extension is the image&#39;s type&#39;s. Use only an address the seller gave for this purpose. Requires &#x60;items:write&#x60; and an &#x60;Idempotency-Key&#x60;.
+   * @param idempotencyKey 1 to 255 characters, unique per write: a retry with the same key and the same request answers the first response again (&#x60;Idempotent-Replayed: true&#x60;), without running the write twice. (required)
+   * @param fileImportRequest  (required)
+   * @return ModelFile
+   * @throws ApiException if fails to make API call
+   */
+  public ModelFile importFile(@jakarta.annotation.Nonnull String idempotencyKey, @jakarta.annotation.Nonnull FileImportRequest fileImportRequest) throws ApiException {
+    return importFile(idempotencyKey, fileImportRequest, null);
+  }
+
+  /**
+   * Import a photo from a web address
+   * Stores in the seller&#39;s library a photo read from a public web address, for a program or an assistant that cannot send the bytes itself (&#x60;POST /files&#x60; then a &#x60;PUT&#x60;). The address is &#x60;https&#x60;, and public: an address of a private or internal network, credentials in it, or a redirection to such an address are refused; 3 redirections at most are followed, each checked again. One import at a time per seller: another one waits its turn, within the same 20 seconds. The photo is read in 20 seconds at most, 20 MiB at most, and must be a JPEG, PNG, WebP, HEIC or HEIF image by its bytes (the server&#39;s &#x60;Content-Type&#x60; is not trusted). The answer is the file, &#x60;CONFIRMED&#x60;: put its &#x60;id&#x60; in &#x60;photoIds&#x60; of &#x60;POST /items&#x60;, &#x60;PATCH /items/{id}&#x60; or &#x60;POST /items/analysis&#x60;. &#x60;filename&#x60; names it (1 to 255 characters); without it, the last segment of the address does. The extension is the image&#39;s type&#39;s. Use only an address the seller gave for this purpose. Requires &#x60;items:write&#x60; and an &#x60;Idempotency-Key&#x60;.
+   * @param idempotencyKey 1 to 255 characters, unique per write: a retry with the same key and the same request answers the first response again (&#x60;Idempotent-Replayed: true&#x60;), without running the write twice. (required)
+   * @param fileImportRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return ModelFile
+   * @throws ApiException if fails to make API call
+   */
+  public ModelFile importFile(@jakarta.annotation.Nonnull String idempotencyKey, @jakarta.annotation.Nonnull FileImportRequest fileImportRequest, Map<String, String> headers) throws ApiException {
+    ApiResponse<ModelFile> localVarResponse = importFileWithHttpInfo(idempotencyKey, fileImportRequest, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Import a photo from a web address
+   * Stores in the seller&#39;s library a photo read from a public web address, for a program or an assistant that cannot send the bytes itself (&#x60;POST /files&#x60; then a &#x60;PUT&#x60;). The address is &#x60;https&#x60;, and public: an address of a private or internal network, credentials in it, or a redirection to such an address are refused; 3 redirections at most are followed, each checked again. One import at a time per seller: another one waits its turn, within the same 20 seconds. The photo is read in 20 seconds at most, 20 MiB at most, and must be a JPEG, PNG, WebP, HEIC or HEIF image by its bytes (the server&#39;s &#x60;Content-Type&#x60; is not trusted). The answer is the file, &#x60;CONFIRMED&#x60;: put its &#x60;id&#x60; in &#x60;photoIds&#x60; of &#x60;POST /items&#x60;, &#x60;PATCH /items/{id}&#x60; or &#x60;POST /items/analysis&#x60;. &#x60;filename&#x60; names it (1 to 255 characters); without it, the last segment of the address does. The extension is the image&#39;s type&#39;s. Use only an address the seller gave for this purpose. Requires &#x60;items:write&#x60; and an &#x60;Idempotency-Key&#x60;.
+   * @param idempotencyKey 1 to 255 characters, unique per write: a retry with the same key and the same request answers the first response again (&#x60;Idempotent-Replayed: true&#x60;), without running the write twice. (required)
+   * @param fileImportRequest  (required)
+   * @return ApiResponse&lt;ModelFile&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ModelFile> importFileWithHttpInfo(@jakarta.annotation.Nonnull String idempotencyKey, @jakarta.annotation.Nonnull FileImportRequest fileImportRequest) throws ApiException {
+    return importFileWithHttpInfo(idempotencyKey, fileImportRequest, null);
+  }
+
+  /**
+   * Import a photo from a web address
+   * Stores in the seller&#39;s library a photo read from a public web address, for a program or an assistant that cannot send the bytes itself (&#x60;POST /files&#x60; then a &#x60;PUT&#x60;). The address is &#x60;https&#x60;, and public: an address of a private or internal network, credentials in it, or a redirection to such an address are refused; 3 redirections at most are followed, each checked again. One import at a time per seller: another one waits its turn, within the same 20 seconds. The photo is read in 20 seconds at most, 20 MiB at most, and must be a JPEG, PNG, WebP, HEIC or HEIF image by its bytes (the server&#39;s &#x60;Content-Type&#x60; is not trusted). The answer is the file, &#x60;CONFIRMED&#x60;: put its &#x60;id&#x60; in &#x60;photoIds&#x60; of &#x60;POST /items&#x60;, &#x60;PATCH /items/{id}&#x60; or &#x60;POST /items/analysis&#x60;. &#x60;filename&#x60; names it (1 to 255 characters); without it, the last segment of the address does. The extension is the image&#39;s type&#39;s. Use only an address the seller gave for this purpose. Requires &#x60;items:write&#x60; and an &#x60;Idempotency-Key&#x60;.
+   * @param idempotencyKey 1 to 255 characters, unique per write: a retry with the same key and the same request answers the first response again (&#x60;Idempotent-Replayed: true&#x60;), without running the write twice. (required)
+   * @param fileImportRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;ModelFile&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ModelFile> importFileWithHttpInfo(@jakarta.annotation.Nonnull String idempotencyKey, @jakarta.annotation.Nonnull FileImportRequest fileImportRequest, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = importFileRequestBuilder(idempotencyKey, fileImportRequest, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("importFile", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<ModelFile>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        ModelFile responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<ModelFile>() {});
+        
+
+        return new ApiResponse<ModelFile>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder importFileRequestBuilder(@jakarta.annotation.Nonnull String idempotencyKey, @jakarta.annotation.Nonnull FileImportRequest fileImportRequest, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'idempotencyKey' is set
+    if (idempotencyKey == null) {
+      throw new ApiException(400, "Missing the required parameter 'idempotencyKey' when calling importFile");
+    }
+    // verify the required parameter 'fileImportRequest' is set
+    if (fileImportRequest == null) {
+      throw new ApiException(400, "Missing the required parameter 'fileImportRequest' when calling importFile");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/public/v1/files/import";
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    if (idempotencyKey != null) {
+      localVarRequestBuilder.header("Idempotency-Key", idempotencyKey.toString());
+    }
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(fileImportRequest);
+      localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
    * Register a file to send
-   * Registers a file in the seller&#39;s library and returns its identifier and the address where to send its bytes: an HTTP &#x60;PUT&#x60; of the file to &#x60;uploadUrl&#x60;, with the same &#x60;Content-Type&#x60; and exactly &#x60;size&#x60; bytes as the body, and no &#x60;Authorization&#x60; header, within 30 minutes. Photos only (&#x60;image/jpeg&#x60;, &#x60;image/png&#x60;, &#x60;image/webp&#x60;, &#x60;image/heic&#x60;, &#x60;image/heif&#x60;), at most 20 MiB. Then put the identifier in &#x60;photoIds&#x60; of &#x60;POST /items&#x60; or &#x60;PATCH /items/{id}&#x60;; an identifier whose bytes were never sent is refused there (&#x60;404 photo_not_found&#x60;). The address is valid for 30 minutes: a replay of the same &#x60;Idempotency-Key&#x60; returns the same address, so register the file again with a new key once it has expired. Requires &#x60;items:write&#x60; and an &#x60;Idempotency-Key&#x60;.
+   * Registers a file in the seller&#39;s library and returns its identifier and the address where to send its bytes: an HTTP &#x60;PUT&#x60; of the file to &#x60;uploadUrl&#x60;, with the same &#x60;Content-Type&#x60; and exactly &#x60;size&#x60; bytes as the body, and no &#x60;Authorization&#x60; header, within 30 minutes. Photos only (&#x60;image/jpeg&#x60;, &#x60;image/png&#x60;, &#x60;image/webp&#x60;, &#x60;image/heic&#x60;, &#x60;image/heif&#x60;), at most 20 MiB. Then put the identifier in &#x60;photoIds&#x60; of &#x60;POST /items&#x60;, &#x60;PATCH /items/{id}&#x60; or &#x60;POST /items/analysis&#x60;; an identifier whose bytes were never sent is refused there (&#x60;404 photo_not_found&#x60;). The address is valid for 30 minutes: a replay of the same &#x60;Idempotency-Key&#x60; returns the same address, so register the file again with a new key once it has expired. A photo already on the web: &#x60;POST /files/import&#x60;. Requires &#x60;items:write&#x60; and an &#x60;Idempotency-Key&#x60;.
    * @param idempotencyKey 1 to 255 characters, unique per write: a retry with the same key and the same request answers the first response again (&#x60;Idempotent-Replayed: true&#x60;), without running the write twice. (required)
    * @param fileUploadRequest  (required)
    * @return FileUpload
@@ -298,7 +433,7 @@ public class FilesApi {
 
   /**
    * Register a file to send
-   * Registers a file in the seller&#39;s library and returns its identifier and the address where to send its bytes: an HTTP &#x60;PUT&#x60; of the file to &#x60;uploadUrl&#x60;, with the same &#x60;Content-Type&#x60; and exactly &#x60;size&#x60; bytes as the body, and no &#x60;Authorization&#x60; header, within 30 minutes. Photos only (&#x60;image/jpeg&#x60;, &#x60;image/png&#x60;, &#x60;image/webp&#x60;, &#x60;image/heic&#x60;, &#x60;image/heif&#x60;), at most 20 MiB. Then put the identifier in &#x60;photoIds&#x60; of &#x60;POST /items&#x60; or &#x60;PATCH /items/{id}&#x60;; an identifier whose bytes were never sent is refused there (&#x60;404 photo_not_found&#x60;). The address is valid for 30 minutes: a replay of the same &#x60;Idempotency-Key&#x60; returns the same address, so register the file again with a new key once it has expired. Requires &#x60;items:write&#x60; and an &#x60;Idempotency-Key&#x60;.
+   * Registers a file in the seller&#39;s library and returns its identifier and the address where to send its bytes: an HTTP &#x60;PUT&#x60; of the file to &#x60;uploadUrl&#x60;, with the same &#x60;Content-Type&#x60; and exactly &#x60;size&#x60; bytes as the body, and no &#x60;Authorization&#x60; header, within 30 minutes. Photos only (&#x60;image/jpeg&#x60;, &#x60;image/png&#x60;, &#x60;image/webp&#x60;, &#x60;image/heic&#x60;, &#x60;image/heif&#x60;), at most 20 MiB. Then put the identifier in &#x60;photoIds&#x60; of &#x60;POST /items&#x60;, &#x60;PATCH /items/{id}&#x60; or &#x60;POST /items/analysis&#x60;; an identifier whose bytes were never sent is refused there (&#x60;404 photo_not_found&#x60;). The address is valid for 30 minutes: a replay of the same &#x60;Idempotency-Key&#x60; returns the same address, so register the file again with a new key once it has expired. A photo already on the web: &#x60;POST /files/import&#x60;. Requires &#x60;items:write&#x60; and an &#x60;Idempotency-Key&#x60;.
    * @param idempotencyKey 1 to 255 characters, unique per write: a retry with the same key and the same request answers the first response again (&#x60;Idempotent-Replayed: true&#x60;), without running the write twice. (required)
    * @param fileUploadRequest  (required)
    * @param headers Optional headers to include in the request
@@ -312,7 +447,7 @@ public class FilesApi {
 
   /**
    * Register a file to send
-   * Registers a file in the seller&#39;s library and returns its identifier and the address where to send its bytes: an HTTP &#x60;PUT&#x60; of the file to &#x60;uploadUrl&#x60;, with the same &#x60;Content-Type&#x60; and exactly &#x60;size&#x60; bytes as the body, and no &#x60;Authorization&#x60; header, within 30 minutes. Photos only (&#x60;image/jpeg&#x60;, &#x60;image/png&#x60;, &#x60;image/webp&#x60;, &#x60;image/heic&#x60;, &#x60;image/heif&#x60;), at most 20 MiB. Then put the identifier in &#x60;photoIds&#x60; of &#x60;POST /items&#x60; or &#x60;PATCH /items/{id}&#x60;; an identifier whose bytes were never sent is refused there (&#x60;404 photo_not_found&#x60;). The address is valid for 30 minutes: a replay of the same &#x60;Idempotency-Key&#x60; returns the same address, so register the file again with a new key once it has expired. Requires &#x60;items:write&#x60; and an &#x60;Idempotency-Key&#x60;.
+   * Registers a file in the seller&#39;s library and returns its identifier and the address where to send its bytes: an HTTP &#x60;PUT&#x60; of the file to &#x60;uploadUrl&#x60;, with the same &#x60;Content-Type&#x60; and exactly &#x60;size&#x60; bytes as the body, and no &#x60;Authorization&#x60; header, within 30 minutes. Photos only (&#x60;image/jpeg&#x60;, &#x60;image/png&#x60;, &#x60;image/webp&#x60;, &#x60;image/heic&#x60;, &#x60;image/heif&#x60;), at most 20 MiB. Then put the identifier in &#x60;photoIds&#x60; of &#x60;POST /items&#x60;, &#x60;PATCH /items/{id}&#x60; or &#x60;POST /items/analysis&#x60;; an identifier whose bytes were never sent is refused there (&#x60;404 photo_not_found&#x60;). The address is valid for 30 minutes: a replay of the same &#x60;Idempotency-Key&#x60; returns the same address, so register the file again with a new key once it has expired. A photo already on the web: &#x60;POST /files/import&#x60;. Requires &#x60;items:write&#x60; and an &#x60;Idempotency-Key&#x60;.
    * @param idempotencyKey 1 to 255 characters, unique per write: a retry with the same key and the same request answers the first response again (&#x60;Idempotent-Replayed: true&#x60;), without running the write twice. (required)
    * @param fileUploadRequest  (required)
    * @return ApiResponse&lt;FileUpload&gt;
@@ -324,7 +459,7 @@ public class FilesApi {
 
   /**
    * Register a file to send
-   * Registers a file in the seller&#39;s library and returns its identifier and the address where to send its bytes: an HTTP &#x60;PUT&#x60; of the file to &#x60;uploadUrl&#x60;, with the same &#x60;Content-Type&#x60; and exactly &#x60;size&#x60; bytes as the body, and no &#x60;Authorization&#x60; header, within 30 minutes. Photos only (&#x60;image/jpeg&#x60;, &#x60;image/png&#x60;, &#x60;image/webp&#x60;, &#x60;image/heic&#x60;, &#x60;image/heif&#x60;), at most 20 MiB. Then put the identifier in &#x60;photoIds&#x60; of &#x60;POST /items&#x60; or &#x60;PATCH /items/{id}&#x60;; an identifier whose bytes were never sent is refused there (&#x60;404 photo_not_found&#x60;). The address is valid for 30 minutes: a replay of the same &#x60;Idempotency-Key&#x60; returns the same address, so register the file again with a new key once it has expired. Requires &#x60;items:write&#x60; and an &#x60;Idempotency-Key&#x60;.
+   * Registers a file in the seller&#39;s library and returns its identifier and the address where to send its bytes: an HTTP &#x60;PUT&#x60; of the file to &#x60;uploadUrl&#x60;, with the same &#x60;Content-Type&#x60; and exactly &#x60;size&#x60; bytes as the body, and no &#x60;Authorization&#x60; header, within 30 minutes. Photos only (&#x60;image/jpeg&#x60;, &#x60;image/png&#x60;, &#x60;image/webp&#x60;, &#x60;image/heic&#x60;, &#x60;image/heif&#x60;), at most 20 MiB. Then put the identifier in &#x60;photoIds&#x60; of &#x60;POST /items&#x60;, &#x60;PATCH /items/{id}&#x60; or &#x60;POST /items/analysis&#x60;; an identifier whose bytes were never sent is refused there (&#x60;404 photo_not_found&#x60;). The address is valid for 30 minutes: a replay of the same &#x60;Idempotency-Key&#x60; returns the same address, so register the file again with a new key once it has expired. A photo already on the web: &#x60;POST /files/import&#x60;. Requires &#x60;items:write&#x60; and an &#x60;Idempotency-Key&#x60;.
    * @param idempotencyKey 1 to 255 characters, unique per write: a retry with the same key and the same request answers the first response again (&#x60;Idempotent-Replayed: true&#x60;), without running the write twice. (required)
    * @param fileUploadRequest  (required)
    * @param headers Optional headers to include in the request

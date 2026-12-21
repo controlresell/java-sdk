@@ -592,4 +592,109 @@ class ControlResellTest {
         : new Reply(403, ""));
     assertThrows(ControlResellError.PermissionDenied.class, () -> sdk.files().upload(new byte[] {1}, "a.jpg", "image/jpeg"));
   }
+
+  private static final String UID = "3f0c2a52-0b0c-4d65-9f40-2d2d3b1f4a10";
+
+  @Test
+  void theNewPaginatedListsFollowTheCursorWithTheSameFilters() throws Exception {
+    ControlResell sdk = client(n -> n == 1
+        ? new Reply(200, "{\"data\":[{\"id\":\"e1\"}],\"nextCursor\":\"c2\"}")
+        : new Reply(200, "{\"data\":[{\"id\":\"e2\"}],\"nextCursor\":null}"));
+    int count = 0;
+    for (var event : sdk.activity().listAll(10, null, null, List.of("message", "order"), null)) count++;
+    assertEquals(2, count);
+    assertTrue(queries.get(0).contains("limit=10"), queries.get(0));
+    assertTrue(queries.get(1).contains("cursor=c2") && queries.get(1).contains("limit=10"), queries.get(1));
+    assertEquals("/api/public/v1/activity", exchanges.get(0).getRequestURI().getPath());
+  }
+
+  @Test
+  void savedFiltersListAllCreateUpdateAndDelete() throws Exception {
+    ControlResell sdk = client(n -> n == 1
+        ? new Reply(200, "{\"data\":[{\"id\":\"" + UID + "\"}],\"nextCursor\":\"c2\"}")
+        : n == 2 ? new Reply(200, "{\"data\":[],\"nextCursor\":null}")
+        : n == 5 ? new Reply(204, "")
+        : new Reply(n == 3 ? 201 : 200, "{\"id\":\"" + UID + "\"}"));
+    int count = 0;
+    for (var filter : sdk.savedFilters().listAll(null)) count++;
+    assertEquals(1, count);
+    sdk.savedFilters().create(new com.controlresell.sdk.generated.model.SavedFilterCreateRequest());
+    sdk.savedFilters().update(java.util.UUID.fromString(UID), new com.controlresell.sdk.generated.model.SavedFilterUpdateRequest());
+    sdk.savedFilters().delete(java.util.UUID.fromString(UID));
+    assertEquals("POST", exchanges.get(2).getRequestMethod());
+    assertTrue(keys.get(2) != null, "a POST carries an Idempotency-Key");
+    assertEquals("PUT", exchanges.get(3).getRequestMethod());
+    assertEquals("/api/public/v1/saved-filters/" + UID, exchanges.get(3).getRequestURI().getPath());
+    assertEquals("DELETE", exchanges.get(4).getRequestMethod());
+  }
+
+  @Test
+  void aWriteOfTheNewRoutesKeepsTheSameIdempotencyKeyAcrossItsRetries() throws Exception {
+    ControlResell sdk = client(n -> n == 1 ? new Reply(503, "") : new Reply(200, "{\"id\":\"" + UID + "\"}"));
+    sdk.aiPhotos().keep(java.util.UUID.fromString(UID));
+    assertEquals(2, exchanges.size());
+    assertEquals("/api/public/v1/ai-photos/" + UID + "/keep", exchanges.get(0).getRequestURI().getPath());
+    assertTrue(keys.get(0) != null);
+    assertEquals(keys.get(0), keys.get(1));
+    sdk.orders().makeInvoice(java.util.UUID.fromString(UID), "my-key");
+    assertEquals("my-key", keys.get(2));
+    assertEquals("/api/public/v1/orders/" + UID + "/invoice", exchanges.get(2).getRequestURI().getPath());
+  }
+
+  @Test
+  void theNewItemRoutesUseTheirVerbAndPath() throws Exception {
+    ControlResell sdk = client(n -> new Reply(200, "{\"id\":\"" + UID + "\",\"data\":[],\"nextCursor\":null}"));
+    sdk.items().analyze(42, new com.controlresell.sdk.generated.model.ItemAnalysisRequest());
+    sdk.items().analysis(42);
+    sdk.items().priceEstimation(42);
+    sdk.items().history(42, 5, null);
+    sdk.items().updatePlatformListing(42, "vinted", new com.controlresell.sdk.generated.model.PlatformListingUpdateRequest());
+    sdk.items().deleteListing(42, java.util.UUID.fromString(UID));
+    sdk.items().applyPurchasePrices(new com.controlresell.sdk.generated.model.PurchasePriceApplicationRequest(), "k");
+    String[] expected = {"POST /api/public/v1/items/42/analysis", "GET /api/public/v1/items/42/analysis",
+        "GET /api/public/v1/items/42/price-estimation", "GET /api/public/v1/items/42/history",
+        "PATCH /api/public/v1/items/42/platform-listings/vinted", "DELETE /api/public/v1/items/42/listings/" + UID,
+        "POST /api/public/v1/items/purchase-prices/apply"};
+    for (int i = 0; i < expected.length; i++) {
+      assertEquals(expected[i], exchanges.get(i).getRequestMethod() + " " + exchanges.get(i).getRequestURI().getPath());
+    }
+    assertEquals("k", keys.get(6));
+  }
+
+  @Test
+  void theNewSellerRoutesUseTheirVerbAndPath() throws Exception {
+    ControlResell sdk = client(n -> new Reply(200, "{\"id\":\"" + UID + "\"}"));
+    var id = java.util.UUID.fromString(UID);
+    sdk.me().subscription();
+    sdk.me().pauseSubscription(new com.controlresell.sdk.generated.model.SubscriptionPauseRequest());
+    sdk.me().resumeSubscription();
+    sdk.me().goals();
+    sdk.notifications().settings();
+    sdk.accounts().closetPromotion(id);
+    sdk.conversations().answerOffer(id, id, new com.controlresell.sdk.generated.model.AnswerOfferRequest());
+    sdk.conversations().shippingExtension(id);
+    sdk.orders().labelSettings();
+    sdk.files().importFromUrl("https://example.com/a.jpg");
+    String[] expected = {"GET /api/public/v1/subscription", "PUT /api/public/v1/subscription/pause",
+        "DELETE /api/public/v1/subscription/pause", "GET /api/public/v1/goals", "GET /api/public/v1/notifications/settings",
+        "GET /api/public/v1/accounts/" + UID + "/closet-promotion",
+        "PUT /api/public/v1/conversations/" + UID + "/offers/" + UID,
+        "GET /api/public/v1/conversations/" + UID + "/shipping-extension", "GET /api/public/v1/orders/label-settings",
+        "POST /api/public/v1/files/import"};
+    for (int i = 0; i < expected.length; i++) {
+      assertEquals(expected[i], exchanges.get(i).getRequestMethod() + " " + exchanges.get(i).getRequestURI().getPath());
+    }
+    assertTrue(bodies.get(9).contains("https://example.com/a.jpg"), bodies.get(9));
+    assertTrue(keys.get(9) != null);
+  }
+
+  @Test
+  void aDeleteOfTheNewRoutesTakesNoBodyAndATypedErrorComesBack() throws Exception {
+    ControlResell sdk = client(n -> n == 1 ? new Reply(204, "") : new Reply(409, envelope("account_locked")));
+    var id = java.util.UUID.fromString(UID);
+    sdk.accounts().unlock(id);
+    assertEquals("DELETE", exchanges.get(0).getRequestMethod());
+    assertEquals("/api/public/v1/accounts/" + UID + "/lock", exchanges.get(0).getRequestURI().getPath());
+    assertThrows(ControlResellError.Conflict.class, () -> sdk.accounts().liftRestriction(id));
+  }
 }

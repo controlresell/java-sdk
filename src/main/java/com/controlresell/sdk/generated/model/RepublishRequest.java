@@ -19,7 +19,9 @@ import java.util.StringJoiner;
 import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
+import com.controlresell.sdk.generated.model.Money;
 import com.controlresell.sdk.generated.model.PriceDropRequest;
+import com.controlresell.sdk.generated.model.RepublishAiPhotos;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -45,8 +47,10 @@ import com.controlresell.sdk.generated.ApiClient;
   RepublishRequest.JSON_PROPERTY_ACCOUNT_IDS,
   RepublishRequest.JSON_PROPERTY_PRICE_DROP,
   RepublishRequest.JSON_PROPERTY_PRICE_VARIATION,
+  RepublishRequest.JSON_PROPERTY_TARGET_PRICE,
   RepublishRequest.JSON_PROPERTY_ALLOW_IF_DELETED,
-  RepublishRequest.JSON_PROPERTY_SCHEDULED_AT
+  RepublishRequest.JSON_PROPERTY_SCHEDULED_AT,
+  RepublishRequest.JSON_PROPERTY_AI_PHOTOS
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class RepublishRequest {
@@ -59,11 +63,17 @@ public class RepublishRequest {
   public static final String JSON_PROPERTY_PRICE_VARIATION = "priceVariation";
   private JsonNullable<String> priceVariation = JsonNullable.<String>undefined();
 
+  public static final String JSON_PROPERTY_TARGET_PRICE = "targetPrice";
+  private JsonNullable<Money> targetPrice = JsonNullable.<Money>undefined();
+
   public static final String JSON_PROPERTY_ALLOW_IF_DELETED = "allowIfDeleted";
   private JsonNullable<Boolean> allowIfDeleted = JsonNullable.<Boolean>undefined();
 
   public static final String JSON_PROPERTY_SCHEDULED_AT = "scheduledAt";
   private JsonNullable<OffsetDateTime> scheduledAt = JsonNullable.<OffsetDateTime>undefined();
+
+  public static final String JSON_PROPERTY_AI_PHOTOS = "aiPhotos";
+  private JsonNullable<RepublishAiPhotos> aiPhotos = JsonNullable.<RepublishAiPhotos>undefined();
 
   public RepublishRequest() { 
   }
@@ -176,6 +186,38 @@ public class RepublishRequest {
   }
 
 
+  public RepublishRequest targetPrice(@jakarta.annotation.Nullable Money targetPrice) {
+    this.targetPrice = JsonNullable.<Money>of(targetPrice);
+    return this;
+  }
+
+  /**
+   * Get targetPrice
+   * @return targetPrice
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+  public Money getTargetPrice() {
+        return targetPrice.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_TARGET_PRICE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<Money> getTargetPrice_JsonNullable() {
+    return targetPrice;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_TARGET_PRICE)
+  public void setTargetPrice_JsonNullable(JsonNullable<Money> targetPrice) {
+    this.targetPrice = targetPrice;
+  }
+
+  public void setTargetPrice(@jakarta.annotation.Nullable Money targetPrice) {
+    this.targetPrice = JsonNullable.<Money>of(targetPrice);
+  }
+
+
   public RepublishRequest allowIfDeleted(@jakarta.annotation.Nullable Boolean allowIfDeleted) {
     this.allowIfDeleted = JsonNullable.<Boolean>of(allowIfDeleted);
     return this;
@@ -240,6 +282,38 @@ public class RepublishRequest {
   }
 
 
+  public RepublishRequest aiPhotos(@jakarta.annotation.Nullable RepublishAiPhotos aiPhotos) {
+    this.aiPhotos = JsonNullable.<RepublishAiPhotos>of(aiPhotos);
+    return this;
+  }
+
+  /**
+   * Get aiPhotos
+   * @return aiPhotos
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+  public RepublishAiPhotos getAiPhotos() {
+        return aiPhotos.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_AI_PHOTOS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<RepublishAiPhotos> getAiPhotos_JsonNullable() {
+    return aiPhotos;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_AI_PHOTOS)
+  public void setAiPhotos_JsonNullable(JsonNullable<RepublishAiPhotos> aiPhotos) {
+    this.aiPhotos = aiPhotos;
+  }
+
+  public void setAiPhotos(@jakarta.annotation.Nullable RepublishAiPhotos aiPhotos) {
+    this.aiPhotos = JsonNullable.<RepublishAiPhotos>of(aiPhotos);
+  }
+
+
   /**
    * Return true if this RepublishRequest object is equal to o.
    */
@@ -255,8 +329,10 @@ public class RepublishRequest {
     return equalsNullable(this.accountIds, republishRequest.accountIds) &&
         equalsNullable(this.priceDrop, republishRequest.priceDrop) &&
         equalsNullable(this.priceVariation, republishRequest.priceVariation) &&
+        equalsNullable(this.targetPrice, republishRequest.targetPrice) &&
         equalsNullable(this.allowIfDeleted, republishRequest.allowIfDeleted) &&
-        equalsNullable(this.scheduledAt, republishRequest.scheduledAt);
+        equalsNullable(this.scheduledAt, republishRequest.scheduledAt) &&
+        equalsNullable(this.aiPhotos, republishRequest.aiPhotos);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -265,7 +341,7 @@ public class RepublishRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hashCodeNullable(accountIds), hashCodeNullable(priceDrop), hashCodeNullable(priceVariation), hashCodeNullable(allowIfDeleted), hashCodeNullable(scheduledAt));
+    return Objects.hash(hashCodeNullable(accountIds), hashCodeNullable(priceDrop), hashCodeNullable(priceVariation), hashCodeNullable(targetPrice), hashCodeNullable(allowIfDeleted), hashCodeNullable(scheduledAt), hashCodeNullable(aiPhotos));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -282,8 +358,10 @@ public class RepublishRequest {
     sb.append("    accountIds: ").append(toIndentedString(accountIds)).append("\n");
     sb.append("    priceDrop: ").append(toIndentedString(priceDrop)).append("\n");
     sb.append("    priceVariation: ").append(toIndentedString(priceVariation)).append("\n");
+    sb.append("    targetPrice: ").append(toIndentedString(targetPrice)).append("\n");
     sb.append("    allowIfDeleted: ").append(toIndentedString(allowIfDeleted)).append("\n");
     sb.append("    scheduledAt: ").append(toIndentedString(scheduledAt)).append("\n");
+    sb.append("    aiPhotos: ").append(toIndentedString(aiPhotos)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -349,6 +427,11 @@ public class RepublishRequest {
       joiner.add(String.format(java.util.Locale.ROOT, "%spriceVariation%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPriceVariation()))));
     }
 
+    // add `targetPrice` to the URL query string
+    if (getTargetPrice() != null) {
+      joiner.add(getTargetPrice().toUrlQueryString(prefix + "targetPrice" + suffix));
+    }
+
     // add `allowIfDeleted` to the URL query string
     if (getAllowIfDeleted() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sallowIfDeleted%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getAllowIfDeleted()))));
@@ -357,6 +440,11 @@ public class RepublishRequest {
     // add `scheduledAt` to the URL query string
     if (getScheduledAt() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sscheduledAt%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getScheduledAt()))));
+    }
+
+    // add `aiPhotos` to the URL query string
+    if (getAiPhotos() != null) {
+      joiner.add(getAiPhotos().toUrlQueryString(prefix + "aiPhotos" + suffix));
     }
 
     return joiner.toString();

@@ -19,8 +19,11 @@ import com.controlresell.sdk.generated.Configuration;
 import com.controlresell.sdk.generated.Pair;
 
 import com.controlresell.sdk.generated.model.ErrorResponse;
+import com.controlresell.sdk.generated.model.LabelSettings;
+import com.controlresell.sdk.generated.model.LabelSettingsUpdateRequest;
 import java.time.OffsetDateTime;
 import com.controlresell.sdk.generated.model.Order;
+import com.controlresell.sdk.generated.model.OrderInvoice;
 import com.controlresell.sdk.generated.model.OrderLabelPage;
 import com.controlresell.sdk.generated.model.OrderPage;
 import java.util.UUID;
@@ -168,6 +171,115 @@ public class OrdersApi {
   }
 
   /**
+   * Read the seller&#39;s shipping label settings
+   * The seller&#39;s shipping label settings, as the app shows them. &#x60;disableAutomaticLabelCreation&#x60; is &#x60;true&#x60; when ControlResell does not create a new sale&#39;s label by itself. &#x60;dropOffType&#x60; is where the parcel is dropped off. &#x60;titleType&#x60; is what the banner on top of the label shows: the item&#39;s name, its SKU, both, or &#x60;NONE&#x60; for no banner. Open to every API key, whatever its scopes.
+   * @return LabelSettings
+   * @throws ApiException if fails to make API call
+   */
+  public LabelSettings getLabelSettings() throws ApiException {
+    return getLabelSettings(null);
+  }
+
+  /**
+   * Read the seller&#39;s shipping label settings
+   * The seller&#39;s shipping label settings, as the app shows them. &#x60;disableAutomaticLabelCreation&#x60; is &#x60;true&#x60; when ControlResell does not create a new sale&#39;s label by itself. &#x60;dropOffType&#x60; is where the parcel is dropped off. &#x60;titleType&#x60; is what the banner on top of the label shows: the item&#39;s name, its SKU, both, or &#x60;NONE&#x60; for no banner. Open to every API key, whatever its scopes.
+   * @param headers Optional headers to include in the request
+   * @return LabelSettings
+   * @throws ApiException if fails to make API call
+   */
+  public LabelSettings getLabelSettings(Map<String, String> headers) throws ApiException {
+    ApiResponse<LabelSettings> localVarResponse = getLabelSettingsWithHttpInfo(headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Read the seller&#39;s shipping label settings
+   * The seller&#39;s shipping label settings, as the app shows them. &#x60;disableAutomaticLabelCreation&#x60; is &#x60;true&#x60; when ControlResell does not create a new sale&#39;s label by itself. &#x60;dropOffType&#x60; is where the parcel is dropped off. &#x60;titleType&#x60; is what the banner on top of the label shows: the item&#39;s name, its SKU, both, or &#x60;NONE&#x60; for no banner. Open to every API key, whatever its scopes.
+   * @return ApiResponse&lt;LabelSettings&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<LabelSettings> getLabelSettingsWithHttpInfo() throws ApiException {
+    return getLabelSettingsWithHttpInfo(null);
+  }
+
+  /**
+   * Read the seller&#39;s shipping label settings
+   * The seller&#39;s shipping label settings, as the app shows them. &#x60;disableAutomaticLabelCreation&#x60; is &#x60;true&#x60; when ControlResell does not create a new sale&#39;s label by itself. &#x60;dropOffType&#x60; is where the parcel is dropped off. &#x60;titleType&#x60; is what the banner on top of the label shows: the item&#39;s name, its SKU, both, or &#x60;NONE&#x60; for no banner. Open to every API key, whatever its scopes.
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;LabelSettings&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<LabelSettings> getLabelSettingsWithHttpInfo(Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = getLabelSettingsRequestBuilder(headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("getLabelSettings", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<LabelSettings>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        LabelSettings responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<LabelSettings>() {});
+        
+
+        return new ApiResponse<LabelSettings>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder getLabelSettingsRequestBuilder(Map<String, String> headers) throws ApiException {
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/public/v1/orders/label-settings";
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
    * Read one order
    * One sale or purchase of the seller, by its identifier (&#x60;GET /orders&#x60; lists them). Requires &#x60;orders:read&#x60;.
    * @param id The order&#39;s identifier, a UUID. (required)
@@ -287,7 +399,7 @@ public class OrdersApi {
 
   /**
    * List the shipping labels still to ship
-   * The shipping labels of the seller&#39;s orders waiting to be shipped (label ordered or sent to the seller, order not marked prepared), oldest order first, one page at a time. Each label names its order. The links are signed and expire: read them again rather than storing them. Requires &#x60;orders:read&#x60;.
+   * The shipping labels of the seller&#39;s orders waiting to be shipped (label ordered or sent to the seller, order not marked prepared, sold within the last 21 days), oldest order first, one page at a time. Each label names its order. The links are signed and expire: read them again rather than storing them. Requires &#x60;orders:read&#x60;.
    * @param limit Page size, 1 to 100 (50 by default). (optional, default to 50)
    * @param cursor The &#x60;nextCursor&#x60; of the previous page. (optional)
    * @return OrderLabelPage
@@ -299,7 +411,7 @@ public class OrdersApi {
 
   /**
    * List the shipping labels still to ship
-   * The shipping labels of the seller&#39;s orders waiting to be shipped (label ordered or sent to the seller, order not marked prepared), oldest order first, one page at a time. Each label names its order. The links are signed and expire: read them again rather than storing them. Requires &#x60;orders:read&#x60;.
+   * The shipping labels of the seller&#39;s orders waiting to be shipped (label ordered or sent to the seller, order not marked prepared, sold within the last 21 days), oldest order first, one page at a time. Each label names its order. The links are signed and expire: read them again rather than storing them. Requires &#x60;orders:read&#x60;.
    * @param limit Page size, 1 to 100 (50 by default). (optional, default to 50)
    * @param cursor The &#x60;nextCursor&#x60; of the previous page. (optional)
    * @param headers Optional headers to include in the request
@@ -313,7 +425,7 @@ public class OrdersApi {
 
   /**
    * List the shipping labels still to ship
-   * The shipping labels of the seller&#39;s orders waiting to be shipped (label ordered or sent to the seller, order not marked prepared), oldest order first, one page at a time. Each label names its order. The links are signed and expire: read them again rather than storing them. Requires &#x60;orders:read&#x60;.
+   * The shipping labels of the seller&#39;s orders waiting to be shipped (label ordered or sent to the seller, order not marked prepared, sold within the last 21 days), oldest order first, one page at a time. Each label names its order. The links are signed and expire: read them again rather than storing them. Requires &#x60;orders:read&#x60;.
    * @param limit Page size, 1 to 100 (50 by default). (optional, default to 50)
    * @param cursor The &#x60;nextCursor&#x60; of the previous page. (optional)
    * @return ApiResponse&lt;OrderLabelPage&gt;
@@ -325,7 +437,7 @@ public class OrdersApi {
 
   /**
    * List the shipping labels still to ship
-   * The shipping labels of the seller&#39;s orders waiting to be shipped (label ordered or sent to the seller, order not marked prepared), oldest order first, one page at a time. Each label names its order. The links are signed and expire: read them again rather than storing them. Requires &#x60;orders:read&#x60;.
+   * The shipping labels of the seller&#39;s orders waiting to be shipped (label ordered or sent to the seller, order not marked prepared, sold within the last 21 days), oldest order first, one page at a time. Each label names its order. The links are signed and expire: read them again rather than storing them. Requires &#x60;orders:read&#x60;.
    * @param limit Page size, 1 to 100 (50 by default). (optional, default to 50)
    * @param cursor The &#x60;nextCursor&#x60; of the previous page. (optional)
    * @param headers Optional headers to include in the request
@@ -542,7 +654,7 @@ public class OrdersApi {
    * The seller&#39;s sales and purchases, every status, the most recent first (by &#x60;date&#x60;, then &#x60;id&#x60;), one page at a time: pass the &#x60;nextCursor&#x60; of a page as &#x60;cursor&#x60; to read the next one, with the same filters (a cursor reused with other filters is an &#x60;invalid_cursor&#x60;). &#x60;bucket&#x60; narrows the list to the orders to ship or to pick up, as the app&#39;s Orders tab shows them. &#x60;from&#x60; and &#x60;to&#x60; go straight to a period: &#x60;from&#x60; is inclusive, &#x60;to&#x60; exclusive, and the period is read page by page like the whole list. An unknown filter value is a 400 &#x60;bad_request&#x60;. Requires &#x60;orders:read&#x60;.
    * @param limit Page size, 1 to 100 (50 by default). (optional, default to 50)
    * @param cursor The &#x60;nextCursor&#x60; of the previous page. (optional)
-   * @param bucket &#x60;to_send&#x60;: the sales to ship (with their label, or paid on a marketplace that ships without one); &#x60;to_pickup&#x60;: the purchases waiting at a pickup point. Every order when absent. (optional)
+   * @param bucket &#x60;to_send&#x60;: the sales to ship (with their label and sold within the last 21 days, or paid on a marketplace that ships without one); &#x60;to_pickup&#x60;: the purchases waiting at a pickup point. Every order when absent. (optional)
    * @param platform Only the orders of the seller&#39;s accounts on this marketplace, as &#x60;GET /accounts&#x60; names it (&#x60;VINTED&#x60;, &#x60;SHOPIFY&#x60;, &#x60;EBAY&#x60;...). (optional)
    * @param accountId Only the orders of this marketplace account (&#x60;GET /accounts&#x60;). (optional)
    * @param from Only the orders dated at or after this instant (inclusive), ISO-8601 with its offset, such as &#x60;2026-10-01T00:00:00Z&#x60;. (optional)
@@ -559,7 +671,7 @@ public class OrdersApi {
    * The seller&#39;s sales and purchases, every status, the most recent first (by &#x60;date&#x60;, then &#x60;id&#x60;), one page at a time: pass the &#x60;nextCursor&#x60; of a page as &#x60;cursor&#x60; to read the next one, with the same filters (a cursor reused with other filters is an &#x60;invalid_cursor&#x60;). &#x60;bucket&#x60; narrows the list to the orders to ship or to pick up, as the app&#39;s Orders tab shows them. &#x60;from&#x60; and &#x60;to&#x60; go straight to a period: &#x60;from&#x60; is inclusive, &#x60;to&#x60; exclusive, and the period is read page by page like the whole list. An unknown filter value is a 400 &#x60;bad_request&#x60;. Requires &#x60;orders:read&#x60;.
    * @param limit Page size, 1 to 100 (50 by default). (optional, default to 50)
    * @param cursor The &#x60;nextCursor&#x60; of the previous page. (optional)
-   * @param bucket &#x60;to_send&#x60;: the sales to ship (with their label, or paid on a marketplace that ships without one); &#x60;to_pickup&#x60;: the purchases waiting at a pickup point. Every order when absent. (optional)
+   * @param bucket &#x60;to_send&#x60;: the sales to ship (with their label and sold within the last 21 days, or paid on a marketplace that ships without one); &#x60;to_pickup&#x60;: the purchases waiting at a pickup point. Every order when absent. (optional)
    * @param platform Only the orders of the seller&#39;s accounts on this marketplace, as &#x60;GET /accounts&#x60; names it (&#x60;VINTED&#x60;, &#x60;SHOPIFY&#x60;, &#x60;EBAY&#x60;...). (optional)
    * @param accountId Only the orders of this marketplace account (&#x60;GET /accounts&#x60;). (optional)
    * @param from Only the orders dated at or after this instant (inclusive), ISO-8601 with its offset, such as &#x60;2026-10-01T00:00:00Z&#x60;. (optional)
@@ -578,7 +690,7 @@ public class OrdersApi {
    * The seller&#39;s sales and purchases, every status, the most recent first (by &#x60;date&#x60;, then &#x60;id&#x60;), one page at a time: pass the &#x60;nextCursor&#x60; of a page as &#x60;cursor&#x60; to read the next one, with the same filters (a cursor reused with other filters is an &#x60;invalid_cursor&#x60;). &#x60;bucket&#x60; narrows the list to the orders to ship or to pick up, as the app&#39;s Orders tab shows them. &#x60;from&#x60; and &#x60;to&#x60; go straight to a period: &#x60;from&#x60; is inclusive, &#x60;to&#x60; exclusive, and the period is read page by page like the whole list. An unknown filter value is a 400 &#x60;bad_request&#x60;. Requires &#x60;orders:read&#x60;.
    * @param limit Page size, 1 to 100 (50 by default). (optional, default to 50)
    * @param cursor The &#x60;nextCursor&#x60; of the previous page. (optional)
-   * @param bucket &#x60;to_send&#x60;: the sales to ship (with their label, or paid on a marketplace that ships without one); &#x60;to_pickup&#x60;: the purchases waiting at a pickup point. Every order when absent. (optional)
+   * @param bucket &#x60;to_send&#x60;: the sales to ship (with their label and sold within the last 21 days, or paid on a marketplace that ships without one); &#x60;to_pickup&#x60;: the purchases waiting at a pickup point. Every order when absent. (optional)
    * @param platform Only the orders of the seller&#39;s accounts on this marketplace, as &#x60;GET /accounts&#x60; names it (&#x60;VINTED&#x60;, &#x60;SHOPIFY&#x60;, &#x60;EBAY&#x60;...). (optional)
    * @param accountId Only the orders of this marketplace account (&#x60;GET /accounts&#x60;). (optional)
    * @param from Only the orders dated at or after this instant (inclusive), ISO-8601 with its offset, such as &#x60;2026-10-01T00:00:00Z&#x60;. (optional)
@@ -595,7 +707,7 @@ public class OrdersApi {
    * The seller&#39;s sales and purchases, every status, the most recent first (by &#x60;date&#x60;, then &#x60;id&#x60;), one page at a time: pass the &#x60;nextCursor&#x60; of a page as &#x60;cursor&#x60; to read the next one, with the same filters (a cursor reused with other filters is an &#x60;invalid_cursor&#x60;). &#x60;bucket&#x60; narrows the list to the orders to ship or to pick up, as the app&#39;s Orders tab shows them. &#x60;from&#x60; and &#x60;to&#x60; go straight to a period: &#x60;from&#x60; is inclusive, &#x60;to&#x60; exclusive, and the period is read page by page like the whole list. An unknown filter value is a 400 &#x60;bad_request&#x60;. Requires &#x60;orders:read&#x60;.
    * @param limit Page size, 1 to 100 (50 by default). (optional, default to 50)
    * @param cursor The &#x60;nextCursor&#x60; of the previous page. (optional)
-   * @param bucket &#x60;to_send&#x60;: the sales to ship (with their label, or paid on a marketplace that ships without one); &#x60;to_pickup&#x60;: the purchases waiting at a pickup point. Every order when absent. (optional)
+   * @param bucket &#x60;to_send&#x60;: the sales to ship (with their label and sold within the last 21 days, or paid on a marketplace that ships without one); &#x60;to_pickup&#x60;: the purchases waiting at a pickup point. Every order when absent. (optional)
    * @param platform Only the orders of the seller&#39;s accounts on this marketplace, as &#x60;GET /accounts&#x60; names it (&#x60;VINTED&#x60;, &#x60;SHOPIFY&#x60;, &#x60;EBAY&#x60;...). (optional)
    * @param accountId Only the orders of this marketplace account (&#x60;GET /accounts&#x60;). (optional)
    * @param from Only the orders dated at or after this instant (inclusive), ISO-8601 with its offset, such as &#x60;2026-10-01T00:00:00Z&#x60;. (optional)
@@ -690,6 +802,258 @@ public class OrdersApi {
     localVarRequestBuilder.header("Accept", "application/json");
 
     localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * Make the invoice of an order, or make it again
+   * Makes the invoice of one of the seller&#39;s orders, like the « Générer la facture » button of the order in the app: an order without one gets it; an existing one is made anew with the same number, from the order and the seller&#39;s business profile as they are today (today&#39;s date, draft status, amounts and VAT recomputed; the old PDF is replaced), which cannot be taken back. It needs the seller&#39;s active business profile, set in the app: without it, a &#x60;422 no_active_business_profile&#x60;, nothing changed. A &#x60;422 invoice_generation_failed&#x60; says the new invoice could not be made after the previous one was deleted: the order may have no invoice now; retry once with a new &#x60;Idempotency-Key&#x60;. The answer gives the invoice&#39;s number, status, total and a signed link to its PDF that expires: download the PDF at once, no route reads the invoice again. Requires &#x60;orders:write&#x60; and an &#x60;Idempotency-Key&#x60;.
+   * @param id The order&#39;s identifier, a UUID. (required)
+   * @param idempotencyKey 1 to 255 characters, unique per write: a retry with the same key and the same request answers the first response again (&#x60;Idempotent-Replayed: true&#x60;), without running the write twice. (required)
+   * @return OrderInvoice
+   * @throws ApiException if fails to make API call
+   */
+  public OrderInvoice makeOrderInvoice(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull String idempotencyKey) throws ApiException {
+    return makeOrderInvoice(id, idempotencyKey, null);
+  }
+
+  /**
+   * Make the invoice of an order, or make it again
+   * Makes the invoice of one of the seller&#39;s orders, like the « Générer la facture » button of the order in the app: an order without one gets it; an existing one is made anew with the same number, from the order and the seller&#39;s business profile as they are today (today&#39;s date, draft status, amounts and VAT recomputed; the old PDF is replaced), which cannot be taken back. It needs the seller&#39;s active business profile, set in the app: without it, a &#x60;422 no_active_business_profile&#x60;, nothing changed. A &#x60;422 invoice_generation_failed&#x60; says the new invoice could not be made after the previous one was deleted: the order may have no invoice now; retry once with a new &#x60;Idempotency-Key&#x60;. The answer gives the invoice&#39;s number, status, total and a signed link to its PDF that expires: download the PDF at once, no route reads the invoice again. Requires &#x60;orders:write&#x60; and an &#x60;Idempotency-Key&#x60;.
+   * @param id The order&#39;s identifier, a UUID. (required)
+   * @param idempotencyKey 1 to 255 characters, unique per write: a retry with the same key and the same request answers the first response again (&#x60;Idempotent-Replayed: true&#x60;), without running the write twice. (required)
+   * @param headers Optional headers to include in the request
+   * @return OrderInvoice
+   * @throws ApiException if fails to make API call
+   */
+  public OrderInvoice makeOrderInvoice(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull String idempotencyKey, Map<String, String> headers) throws ApiException {
+    ApiResponse<OrderInvoice> localVarResponse = makeOrderInvoiceWithHttpInfo(id, idempotencyKey, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Make the invoice of an order, or make it again
+   * Makes the invoice of one of the seller&#39;s orders, like the « Générer la facture » button of the order in the app: an order without one gets it; an existing one is made anew with the same number, from the order and the seller&#39;s business profile as they are today (today&#39;s date, draft status, amounts and VAT recomputed; the old PDF is replaced), which cannot be taken back. It needs the seller&#39;s active business profile, set in the app: without it, a &#x60;422 no_active_business_profile&#x60;, nothing changed. A &#x60;422 invoice_generation_failed&#x60; says the new invoice could not be made after the previous one was deleted: the order may have no invoice now; retry once with a new &#x60;Idempotency-Key&#x60;. The answer gives the invoice&#39;s number, status, total and a signed link to its PDF that expires: download the PDF at once, no route reads the invoice again. Requires &#x60;orders:write&#x60; and an &#x60;Idempotency-Key&#x60;.
+   * @param id The order&#39;s identifier, a UUID. (required)
+   * @param idempotencyKey 1 to 255 characters, unique per write: a retry with the same key and the same request answers the first response again (&#x60;Idempotent-Replayed: true&#x60;), without running the write twice. (required)
+   * @return ApiResponse&lt;OrderInvoice&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<OrderInvoice> makeOrderInvoiceWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull String idempotencyKey) throws ApiException {
+    return makeOrderInvoiceWithHttpInfo(id, idempotencyKey, null);
+  }
+
+  /**
+   * Make the invoice of an order, or make it again
+   * Makes the invoice of one of the seller&#39;s orders, like the « Générer la facture » button of the order in the app: an order without one gets it; an existing one is made anew with the same number, from the order and the seller&#39;s business profile as they are today (today&#39;s date, draft status, amounts and VAT recomputed; the old PDF is replaced), which cannot be taken back. It needs the seller&#39;s active business profile, set in the app: without it, a &#x60;422 no_active_business_profile&#x60;, nothing changed. A &#x60;422 invoice_generation_failed&#x60; says the new invoice could not be made after the previous one was deleted: the order may have no invoice now; retry once with a new &#x60;Idempotency-Key&#x60;. The answer gives the invoice&#39;s number, status, total and a signed link to its PDF that expires: download the PDF at once, no route reads the invoice again. Requires &#x60;orders:write&#x60; and an &#x60;Idempotency-Key&#x60;.
+   * @param id The order&#39;s identifier, a UUID. (required)
+   * @param idempotencyKey 1 to 255 characters, unique per write: a retry with the same key and the same request answers the first response again (&#x60;Idempotent-Replayed: true&#x60;), without running the write twice. (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;OrderInvoice&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<OrderInvoice> makeOrderInvoiceWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull String idempotencyKey, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = makeOrderInvoiceRequestBuilder(id, idempotencyKey, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("makeOrderInvoice", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<OrderInvoice>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        OrderInvoice responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<OrderInvoice>() {});
+        
+
+        return new ApiResponse<OrderInvoice>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder makeOrderInvoiceRequestBuilder(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull String idempotencyKey, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(400, "Missing the required parameter 'id' when calling makeOrderInvoice");
+    }
+    // verify the required parameter 'idempotencyKey' is set
+    if (idempotencyKey == null) {
+      throw new ApiException(400, "Missing the required parameter 'idempotencyKey' when calling makeOrderInvoice");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/public/v1/orders/{id}/invoice"
+        .replace("{id}", ApiClient.urlEncode(id.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    if (idempotencyKey != null) {
+      localVarRequestBuilder.header("Idempotency-Key", idempotencyKey.toString());
+    }
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * Replace the seller&#39;s shipping label settings
+   * Replaces the seller&#39;s shipping label settings, as the app saves them and the MCP tool &#x60;set_labels_preference&#x60; does: send the whole settings, as &#x60;GET&#x60; answers them. &#x60;disableAutomaticLabelCreation&#x60; is &#x60;true&#x60; when ControlResell does not create a new sale&#39;s label by itself. &#x60;dropOffType&#x60; is where the parcel is dropped off. &#x60;titleType&#x60; is what the banner on top of the label shows: the item&#39;s name, its SKU, both, or &#x60;NONE&#x60; for no banner. &#x60;dropOffType&#x60; is one of MAILBOX, PICKUP_POINT, &#x60;titleType&#x60; one of ITEM_NAME, SKU, BOTH, NONE; another value is refused (&#x60;400 bad_request&#x60;), nothing written. Requires &#x60;items:write&#x60;.
+   * @param labelSettingsUpdateRequest  (required)
+   * @return LabelSettings
+   * @throws ApiException if fails to make API call
+   */
+  public LabelSettings updateLabelSettings(@jakarta.annotation.Nonnull LabelSettingsUpdateRequest labelSettingsUpdateRequest) throws ApiException {
+    return updateLabelSettings(labelSettingsUpdateRequest, null);
+  }
+
+  /**
+   * Replace the seller&#39;s shipping label settings
+   * Replaces the seller&#39;s shipping label settings, as the app saves them and the MCP tool &#x60;set_labels_preference&#x60; does: send the whole settings, as &#x60;GET&#x60; answers them. &#x60;disableAutomaticLabelCreation&#x60; is &#x60;true&#x60; when ControlResell does not create a new sale&#39;s label by itself. &#x60;dropOffType&#x60; is where the parcel is dropped off. &#x60;titleType&#x60; is what the banner on top of the label shows: the item&#39;s name, its SKU, both, or &#x60;NONE&#x60; for no banner. &#x60;dropOffType&#x60; is one of MAILBOX, PICKUP_POINT, &#x60;titleType&#x60; one of ITEM_NAME, SKU, BOTH, NONE; another value is refused (&#x60;400 bad_request&#x60;), nothing written. Requires &#x60;items:write&#x60;.
+   * @param labelSettingsUpdateRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return LabelSettings
+   * @throws ApiException if fails to make API call
+   */
+  public LabelSettings updateLabelSettings(@jakarta.annotation.Nonnull LabelSettingsUpdateRequest labelSettingsUpdateRequest, Map<String, String> headers) throws ApiException {
+    ApiResponse<LabelSettings> localVarResponse = updateLabelSettingsWithHttpInfo(labelSettingsUpdateRequest, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Replace the seller&#39;s shipping label settings
+   * Replaces the seller&#39;s shipping label settings, as the app saves them and the MCP tool &#x60;set_labels_preference&#x60; does: send the whole settings, as &#x60;GET&#x60; answers them. &#x60;disableAutomaticLabelCreation&#x60; is &#x60;true&#x60; when ControlResell does not create a new sale&#39;s label by itself. &#x60;dropOffType&#x60; is where the parcel is dropped off. &#x60;titleType&#x60; is what the banner on top of the label shows: the item&#39;s name, its SKU, both, or &#x60;NONE&#x60; for no banner. &#x60;dropOffType&#x60; is one of MAILBOX, PICKUP_POINT, &#x60;titleType&#x60; one of ITEM_NAME, SKU, BOTH, NONE; another value is refused (&#x60;400 bad_request&#x60;), nothing written. Requires &#x60;items:write&#x60;.
+   * @param labelSettingsUpdateRequest  (required)
+   * @return ApiResponse&lt;LabelSettings&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<LabelSettings> updateLabelSettingsWithHttpInfo(@jakarta.annotation.Nonnull LabelSettingsUpdateRequest labelSettingsUpdateRequest) throws ApiException {
+    return updateLabelSettingsWithHttpInfo(labelSettingsUpdateRequest, null);
+  }
+
+  /**
+   * Replace the seller&#39;s shipping label settings
+   * Replaces the seller&#39;s shipping label settings, as the app saves them and the MCP tool &#x60;set_labels_preference&#x60; does: send the whole settings, as &#x60;GET&#x60; answers them. &#x60;disableAutomaticLabelCreation&#x60; is &#x60;true&#x60; when ControlResell does not create a new sale&#39;s label by itself. &#x60;dropOffType&#x60; is where the parcel is dropped off. &#x60;titleType&#x60; is what the banner on top of the label shows: the item&#39;s name, its SKU, both, or &#x60;NONE&#x60; for no banner. &#x60;dropOffType&#x60; is one of MAILBOX, PICKUP_POINT, &#x60;titleType&#x60; one of ITEM_NAME, SKU, BOTH, NONE; another value is refused (&#x60;400 bad_request&#x60;), nothing written. Requires &#x60;items:write&#x60;.
+   * @param labelSettingsUpdateRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;LabelSettings&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<LabelSettings> updateLabelSettingsWithHttpInfo(@jakarta.annotation.Nonnull LabelSettingsUpdateRequest labelSettingsUpdateRequest, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = updateLabelSettingsRequestBuilder(labelSettingsUpdateRequest, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("updateLabelSettings", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<LabelSettings>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        LabelSettings responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<LabelSettings>() {});
+        
+
+        return new ApiResponse<LabelSettings>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder updateLabelSettingsRequestBuilder(@jakarta.annotation.Nonnull LabelSettingsUpdateRequest labelSettingsUpdateRequest, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'labelSettingsUpdateRequest' is set
+    if (labelSettingsUpdateRequest == null) {
+      throw new ApiException(400, "Missing the required parameter 'labelSettingsUpdateRequest' when calling updateLabelSettings");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/public/v1/orders/label-settings";
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(labelSettingsUpdateRequest);
+      localVarRequestBuilder.method("PUT", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }

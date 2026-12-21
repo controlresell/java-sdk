@@ -47,6 +47,7 @@ import com.controlresell.sdk.generated.ApiClient;
   Conversation.JSON_PROPERTY_BUYER_ID,
   Conversation.JSON_PROPERTY_UNREAD,
   Conversation.JSON_PROPERTY_PINNED,
+  Conversation.JSON_PROPERTY_AI_ENABLED,
   Conversation.JSON_PROPERTY_LAST_MESSAGE,
   Conversation.JSON_PROPERTY_LAST_MESSAGE_AT,
   Conversation.JSON_PROPERTY_UPDATED_AT
@@ -77,6 +78,10 @@ public class Conversation {
   public static final String JSON_PROPERTY_PINNED = "pinned";
   @jakarta.annotation.Nonnull
   private Boolean pinned;
+
+  public static final String JSON_PROPERTY_AI_ENABLED = "aiEnabled";
+  @jakarta.annotation.Nonnull
+  private Boolean aiEnabled;
 
   public static final String JSON_PROPERTY_LAST_MESSAGE = "lastMessage";
   private JsonNullable<Message> lastMessage = JsonNullable.<Message>undefined();
@@ -283,6 +288,30 @@ public class Conversation {
   }
 
 
+  public Conversation aiEnabled(@jakarta.annotation.Nonnull Boolean aiEnabled) {
+    this.aiEnabled = aiEnabled;
+    return this;
+  }
+
+  /**
+   * Get aiEnabled
+   * @return aiEnabled
+   */
+  @jakarta.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_AI_ENABLED, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public Boolean getAiEnabled() {
+    return aiEnabled;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_AI_ENABLED, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setAiEnabled(@jakarta.annotation.Nonnull Boolean aiEnabled) {
+    this.aiEnabled = aiEnabled;
+  }
+
+
   public Conversation lastMessage(@jakarta.annotation.Nullable Message lastMessage) {
     this.lastMessage = JsonNullable.<Message>of(lastMessage);
     return this;
@@ -390,6 +419,7 @@ public class Conversation {
         equalsNullable(this.buyerId, conversation.buyerId) &&
         Objects.equals(this.unread, conversation.unread) &&
         Objects.equals(this.pinned, conversation.pinned) &&
+        Objects.equals(this.aiEnabled, conversation.aiEnabled) &&
         equalsNullable(this.lastMessage, conversation.lastMessage) &&
         equalsNullable(this.lastMessageAt, conversation.lastMessageAt) &&
         Objects.equals(this.updatedAt, conversation.updatedAt);
@@ -401,7 +431,7 @@ public class Conversation {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, accountId, hashCodeNullable(platform), hashCodeNullable(buyerLogin), hashCodeNullable(buyerId), unread, pinned, hashCodeNullable(lastMessage), hashCodeNullable(lastMessageAt), updatedAt);
+    return Objects.hash(id, accountId, hashCodeNullable(platform), hashCodeNullable(buyerLogin), hashCodeNullable(buyerId), unread, pinned, aiEnabled, hashCodeNullable(lastMessage), hashCodeNullable(lastMessageAt), updatedAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -422,6 +452,7 @@ public class Conversation {
     sb.append("    buyerId: ").append(toIndentedString(buyerId)).append("\n");
     sb.append("    unread: ").append(toIndentedString(unread)).append("\n");
     sb.append("    pinned: ").append(toIndentedString(pinned)).append("\n");
+    sb.append("    aiEnabled: ").append(toIndentedString(aiEnabled)).append("\n");
     sb.append("    lastMessage: ").append(toIndentedString(lastMessage)).append("\n");
     sb.append("    lastMessageAt: ").append(toIndentedString(lastMessageAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
@@ -502,6 +533,11 @@ public class Conversation {
     // add `pinned` to the URL query string
     if (getPinned() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%spinned%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPinned()))));
+    }
+
+    // add `aiEnabled` to the URL query string
+    if (getAiEnabled() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%saiEnabled%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getAiEnabled()))));
     }
 
     // add `lastMessage` to the URL query string
