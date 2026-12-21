@@ -629,6 +629,19 @@ class ControlResellTest {
   }
 
   @Test
+  void aiPhotosListAllSendsTheRequiredItemIdWithEveryPage() throws Exception {
+    ControlResell sdk = client(n -> n == 1
+        ? new Reply(200, "{\"data\":[{\"id\":\"" + UID + "\"}],\"nextCursor\":\"c2\"}")
+        : new Reply(200, "{\"data\":[],\"nextCursor\":null}"));
+    int count = 0;
+    for (var photo : sdk.aiPhotos().listAll(42, 10)) count++;
+    assertEquals(1, count);
+    assertEquals("/api/public/v1/ai-photos", exchanges.get(0).getRequestURI().getPath());
+    assertTrue(queries.get(0).contains("itemId=42"), queries.get(0));
+    assertTrue(queries.get(1).contains("itemId=42") && queries.get(1).contains("cursor=c2"), queries.get(1));
+  }
+
+  @Test
   void aWriteOfTheNewRoutesKeepsTheSameIdempotencyKeyAcrossItsRetries() throws Exception {
     ControlResell sdk = client(n -> n == 1 ? new Reply(503, "") : new Reply(200, "{\"id\":\"" + UID + "\"}"));
     sdk.aiPhotos().keep(java.util.UUID.fromString(UID));

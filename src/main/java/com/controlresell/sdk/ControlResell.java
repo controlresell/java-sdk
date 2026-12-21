@@ -469,13 +469,13 @@ public final class ControlResell {
       return call(false, h -> api.createAiPhoto(key, request));
     }
 
-    /** One page of AI photos, of one item when {@code itemId} is given; every argument may be {@code null}. */
-    public AiPhotoPage list(Long itemId, Integer limit, String cursor) {
+    /** One page of the AI photos of an item ({@code itemId} is required); {@code limit} and {@code cursor} may be {@code null}. */
+    public AiPhotoPage list(long itemId, Integer limit, String cursor) {
       return call(false, h -> api.listAiPhotos(itemId, limit, cursor, h));
     }
 
-    /** Every AI photo, page after page, with the same filter. */
-    public Iterable<AiPhoto> listAll(Long itemId, Integer limit) {
+    /** Every AI photo of an item ({@code itemId} is required), page after page. */
+    public Iterable<AiPhoto> listAll(long itemId, Integer limit) {
       return new Paginator<>(cursor -> list(itemId, limit, cursor), p -> page(p.getData(), p.getNextCursor()));
     }
 
