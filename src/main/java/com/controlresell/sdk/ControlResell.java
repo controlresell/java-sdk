@@ -3,6 +3,8 @@ package com.controlresell.sdk;
 import com.controlresell.sdk.generated.ApiClient;
 import com.controlresell.sdk.generated.ApiException;
 import com.controlresell.sdk.generated.api.AccountsApi;
+import com.controlresell.sdk.generated.api.ActivityApi;
+import com.controlresell.sdk.generated.api.AiPhotosApi;
 import com.controlresell.sdk.generated.api.CatalogsApi;
 import com.controlresell.sdk.generated.api.ConversationsApi;
 import com.controlresell.sdk.generated.api.CustomersApi;
@@ -10,10 +12,25 @@ import com.controlresell.sdk.generated.api.FavoritesApi;
 import com.controlresell.sdk.generated.api.FilesApi;
 import com.controlresell.sdk.generated.api.ItemsApi;
 import com.controlresell.sdk.generated.api.MeApi;
+import com.controlresell.sdk.generated.api.NotificationsApi;
 import com.controlresell.sdk.generated.api.OrdersApi;
+import com.controlresell.sdk.generated.api.SavedFiltersApi;
 import com.controlresell.sdk.generated.api.WebhooksApi;
 import com.controlresell.sdk.generated.model.Account;
 import com.controlresell.sdk.generated.model.AccountPage;
+import com.controlresell.sdk.generated.model.ActivityEvent;
+import com.controlresell.sdk.generated.model.ActivityPage;
+import com.controlresell.sdk.generated.model.AiAnalysisSettings;
+import com.controlresell.sdk.generated.model.AiAnalysisSettingsUpdateRequest;
+import com.controlresell.sdk.generated.model.AiPhoto;
+import com.controlresell.sdk.generated.model.AiPhotoCreateRequest;
+import com.controlresell.sdk.generated.model.AiPhotoOffer;
+import com.controlresell.sdk.generated.model.AiPhotoPage;
+import com.controlresell.sdk.generated.model.AiRepublicationBackground;
+import com.controlresell.sdk.generated.model.AiRepublicationBackgroundPage;
+import com.controlresell.sdk.generated.model.AnswerOfferRequest;
+import com.controlresell.sdk.generated.model.CancelActionRequest;
+import com.controlresell.sdk.generated.model.CanceledAction;
 import com.controlresell.sdk.generated.model.CatalogBrand;
 import com.controlresell.sdk.generated.model.CatalogBrandPage;
 import com.controlresell.sdk.generated.model.CatalogCategory;
@@ -23,34 +40,70 @@ import com.controlresell.sdk.generated.model.CatalogSize;
 import com.controlresell.sdk.generated.model.CatalogSizePage;
 import com.controlresell.sdk.generated.model.CatalogValue;
 import com.controlresell.sdk.generated.model.CatalogValuePage;
-import com.controlresell.sdk.generated.model.CreatedWebhookEndpoint;
+import com.controlresell.sdk.generated.model.ClosetPromotion;
+import com.controlresell.sdk.generated.model.ClosetPromotionAutoRequest;
 import com.controlresell.sdk.generated.model.Conversation;
+import com.controlresell.sdk.generated.model.ConversationAiRequest;
+import com.controlresell.sdk.generated.model.ConversationItemPage;
 import com.controlresell.sdk.generated.model.ConversationPage;
+import com.controlresell.sdk.generated.model.CreatedWebhookEndpoint;
 import com.controlresell.sdk.generated.model.Customer;
 import com.controlresell.sdk.generated.model.CustomerPage;
 import com.controlresell.sdk.generated.model.Favorite;
+import com.controlresell.sdk.generated.model.FavoritePage;
+import com.controlresell.sdk.generated.model.FileImportRequest;
 import com.controlresell.sdk.generated.model.FileUpload;
 import com.controlresell.sdk.generated.model.FileUploadRequest;
-import com.controlresell.sdk.generated.model.ModelFile;
-import com.controlresell.sdk.generated.model.FavoritePage;
+import com.controlresell.sdk.generated.model.Goals;
+import com.controlresell.sdk.generated.model.GoalsUpdateRequest;
 import com.controlresell.sdk.generated.model.Item;
+import com.controlresell.sdk.generated.model.ItemAnalysis;
+import com.controlresell.sdk.generated.model.ItemAnalysisRequest;
 import com.controlresell.sdk.generated.model.ItemCreateRequest;
+import com.controlresell.sdk.generated.model.ItemFromPhotosRequest;
+import com.controlresell.sdk.generated.model.ItemHistoryEntry;
+import com.controlresell.sdk.generated.model.ItemHistoryPage;
 import com.controlresell.sdk.generated.model.ItemPage;
+import com.controlresell.sdk.generated.model.ItemPriceEstimation;
+import com.controlresell.sdk.generated.model.ItemPriceSimulationRequest;
 import com.controlresell.sdk.generated.model.ItemUpdateRequest;
+import com.controlresell.sdk.generated.model.LabelSettings;
+import com.controlresell.sdk.generated.model.LabelSettingsUpdateRequest;
 import com.controlresell.sdk.generated.model.ListingPage;
 import com.controlresell.sdk.generated.model.Me;
+import com.controlresell.sdk.generated.model.MeUpdateRequest;
 import com.controlresell.sdk.generated.model.Message;
 import com.controlresell.sdk.generated.model.MessagePage;
+import com.controlresell.sdk.generated.model.ModelFile;
+import com.controlresell.sdk.generated.model.NotificationSettings;
+import com.controlresell.sdk.generated.model.NotificationSettingsUpdateRequest;
 import com.controlresell.sdk.generated.model.Order;
+import com.controlresell.sdk.generated.model.OrderInvoice;
 import com.controlresell.sdk.generated.model.OrderLabel;
 import com.controlresell.sdk.generated.model.OrderLabelPage;
 import com.controlresell.sdk.generated.model.OrderPage;
+import com.controlresell.sdk.generated.model.PlatformListing;
+import com.controlresell.sdk.generated.model.PlatformListingUpdateRequest;
 import com.controlresell.sdk.generated.model.PriceDropRequest;
 import com.controlresell.sdk.generated.model.PublishRequest;
+import com.controlresell.sdk.generated.model.PurchasePriceApplication;
+import com.controlresell.sdk.generated.model.PurchasePriceApplicationRequest;
+import com.controlresell.sdk.generated.model.PurchasePriceSimulation;
+import com.controlresell.sdk.generated.model.PurchasePriceSimulationRequest;
 import com.controlresell.sdk.generated.model.RepublishRequest;
+import com.controlresell.sdk.generated.model.SavedFilter;
+import com.controlresell.sdk.generated.model.SavedFilterCreateRequest;
+import com.controlresell.sdk.generated.model.SavedFilterPage;
+import com.controlresell.sdk.generated.model.SavedFilterUpdateRequest;
 import com.controlresell.sdk.generated.model.ScheduledAction;
 import com.controlresell.sdk.generated.model.SendMessageRequest;
 import com.controlresell.sdk.generated.model.SendOfferRequest;
+import com.controlresell.sdk.generated.model.ShippingExtension;
+import com.controlresell.sdk.generated.model.ShippingExtensionRequest;
+import com.controlresell.sdk.generated.model.Subscription;
+import com.controlresell.sdk.generated.model.SubscriptionCancellationRequest;
+import com.controlresell.sdk.generated.model.SubscriptionPauseRequest;
+import com.controlresell.sdk.generated.model.UpdateListingsRequest;
 import com.controlresell.sdk.generated.model.WebhookDelivery;
 import com.controlresell.sdk.generated.model.WebhookDeliveryPage;
 import com.controlresell.sdk.generated.model.WebhookEndpoint;
@@ -93,7 +146,7 @@ import java.util.UUID;
  */
 public final class ControlResell {
   /** The version of this SDK. */
-  public static final String VERSION = "1.0.0";
+  public static final String VERSION = "1.1.0";
 
   /** The production address of the API. */
   public static final String DEFAULT_BASE_URL = "https://api.controlresell.com";
@@ -196,6 +249,18 @@ public final class ControlResell {
   /** The other parties of the seller's sales and purchases (needs the {@code customers:read} scope). */
   public Customers customers() { return new Customers(); }
 
+  /** The seller's notification settings (needs {@code notifications:read} / {@code notifications:write}). */
+  public Notifications notifications() { return new Notifications(); }
+
+  /** The seller's saved item filters. */
+  public SavedFilters savedFilters() { return new SavedFilters(); }
+
+  /** The feed of what happened on the seller's accounts: messages, orders, price changes, scenarios... */
+  public Activity activity() { return new Activity(); }
+
+  /** The AI-generated photos of the items and the AI republication backgrounds. */
+  public AiPhotos aiPhotos() { return new AiPhotos(); }
+
   /** The photos of the seller's library: register one, send its bytes, read it (needs {@code items:write} / {@code items:read}). */
   public Files files() { return new Files(); }
 
@@ -222,6 +287,16 @@ public final class ControlResell {
       String key = key(idempotencyKey);
       FileUploadRequest request = new FileUploadRequest().filename(filename).contentType(contentType).size(size);
       return call(false, h -> api.uploadFile(key, request));
+    }
+
+    /** Imports a photo already on the web (its {@code url}) into the library, with a random {@code Idempotency-Key}. */
+    public ModelFile importFromUrl(String url) { return importFromUrl(url, null); }
+
+    /** Imports a photo already on the web into the library; {@code idempotencyKey} may be {@code null}. */
+    public ModelFile importFromUrl(String url, String idempotencyKey) {
+      String key = key(idempotencyKey);
+      FileImportRequest request = new FileImportRequest().url(url);
+      return call(false, h -> api.importFile(key, request));
     }
 
     /** One file of the library, with a signed link to read it; its status is {@code PENDING} until its bytes are stored. */
@@ -273,6 +348,166 @@ public final class ControlResell {
     private MeResource() {}
 
     public Me get() { return call(false, h -> api.getMe(h)); }
+
+    /** Updates the given fields of the seller's profile settings. */
+    public Me update(MeUpdateRequest request) { return call(false, h -> api.updateMe(request, h)); }
+
+    /** The seller's subscription. */
+    public Subscription subscription() { return call(false, h -> api.getSubscription(h)); }
+
+    /** Cancels the subscription at the end of the current period. */
+    public Subscription cancelSubscription(SubscriptionCancellationRequest request) {
+      return call(false, h -> api.cancelSubscription(request, h));
+    }
+
+    /** Undoes a pending cancellation of the subscription. */
+    public Subscription undoSubscriptionCancellation() { return call(false, h -> api.undoSubscriptionCancellation(h)); }
+
+    /** Pauses the subscription. */
+    public Subscription pauseSubscription(SubscriptionPauseRequest request) {
+      return call(false, h -> api.pauseSubscription(request, h));
+    }
+
+    /** Resumes a paused subscription. */
+    public Subscription resumeSubscription() { return call(false, h -> api.resumeSubscription(h)); }
+
+    /** The seller's goals. */
+    public Goals goals() { return call(false, h -> api.getGoals(h)); }
+
+    /** Updates the given goals of the seller. */
+    public Goals updateGoals(GoalsUpdateRequest request) { return call(false, h -> api.updateGoals(request, h)); }
+  }
+
+  /** The seller's notification settings. */
+  public final class Notifications {
+    private final NotificationsApi api = new NotificationsApi(apiClient);
+
+    private Notifications() {}
+
+    public NotificationSettings settings() { return call(false, h -> api.getNotificationSettings(h)); }
+
+    /** Updates the given settings (the ones left out are kept). */
+    public NotificationSettings updateSettings(NotificationSettingsUpdateRequest request) {
+      return call(false, h -> api.updateNotificationSettings(request, h));
+    }
+  }
+
+  /** The seller's saved item filters. */
+  public final class SavedFilters {
+    private final SavedFiltersApi api = new SavedFiltersApi(apiClient);
+
+    private SavedFilters() {}
+
+    /** One page of saved filters; both arguments may be {@code null}. */
+    public SavedFilterPage list(Integer limit, String cursor) { return call(false, h -> api.listSavedFilters(limit, cursor, h)); }
+
+    /** Every saved filter, page after page. */
+    public Iterable<SavedFilter> listAll(Integer limit) {
+      return new Paginator<>(cursor -> list(limit, cursor), p -> page(p.getData(), p.getNextCursor()));
+    }
+
+    /** Creates a saved filter, with a random {@code Idempotency-Key}. */
+    public SavedFilter create(SavedFilterCreateRequest request) { return create(request, null); }
+
+    /** Creates a saved filter; {@code idempotencyKey} may be {@code null}. */
+    public SavedFilter create(SavedFilterCreateRequest request, String idempotencyKey) {
+      String key = key(idempotencyKey);
+      return call(false, h -> api.createSavedFilter(key, request));
+    }
+
+    /** Replaces a saved filter. */
+    public SavedFilter update(UUID id, SavedFilterUpdateRequest request) {
+      return call(false, h -> api.updateSavedFilter(id, request, h));
+    }
+
+    public void delete(UUID id) {
+      call(false, h -> {
+        api.deleteSavedFilter(id, h);
+        return null;
+      });
+    }
+  }
+
+  /** The feed of what happened on the seller's accounts. */
+  public final class Activity {
+    private final ActivityApi api = new ActivityApi(apiClient);
+
+    private Activity() {}
+
+    /**
+     * One page of the activity feed, the most recent first; every argument may be {@code null}. {@code from} is
+     * inclusive and {@code to} exclusive; {@code kinds} keeps some kinds of events.
+     */
+    public ActivityPage list(Integer limit, String cursor, OffsetDateTime from, OffsetDateTime to, List<String> kinds,
+        UUID accountId) {
+      return call(false, h -> api.listActivity(limit, cursor, from, to, kinds, accountId, h));
+    }
+
+    /** Every event of the feed, page after page, with the same filters. */
+    public Iterable<ActivityEvent> listAll(Integer limit, OffsetDateTime from, OffsetDateTime to, List<String> kinds,
+        UUID accountId) {
+      return new Paginator<>(cursor -> list(limit, cursor, from, to, kinds, accountId),
+          p -> page(p.getData(), p.getNextCursor()));
+    }
+  }
+
+  /** The AI-generated photos. */
+  public final class AiPhotos {
+    private final AiPhotosApi api = new AiPhotosApi(apiClient);
+
+    private AiPhotos() {}
+
+    /** What the seller's plan offers for AI photos. */
+    public AiPhotoOffer offer() { return call(false, h -> api.getAiPhotoOffer(h)); }
+
+    /** Asks for an AI photo, with a random {@code Idempotency-Key}. */
+    public AiPhoto create(AiPhotoCreateRequest request) { return create(request, null); }
+
+    /** Asks for an AI photo; {@code idempotencyKey} may be {@code null}. */
+    public AiPhoto create(AiPhotoCreateRequest request, String idempotencyKey) {
+      String key = key(idempotencyKey);
+      return call(false, h -> api.createAiPhoto(key, request));
+    }
+
+    /** One page of AI photos, of one item when {@code itemId} is given; every argument may be {@code null}. */
+    public AiPhotoPage list(Long itemId, Integer limit, String cursor) {
+      return call(false, h -> api.listAiPhotos(itemId, limit, cursor, h));
+    }
+
+    /** Every AI photo, page after page, with the same filter. */
+    public Iterable<AiPhoto> listAll(Long itemId, Integer limit) {
+      return new Paginator<>(cursor -> list(itemId, limit, cursor), p -> page(p.getData(), p.getNextCursor()));
+    }
+
+    public AiPhoto get(UUID id) { return call(false, h -> api.getAiPhoto(id, h)); }
+
+    /** Keeps an AI photo, with a random {@code Idempotency-Key}. */
+    public AiPhoto keep(UUID id) { return keep(id, null); }
+
+    /** Keeps an AI photo; {@code idempotencyKey} may be {@code null}. */
+    public AiPhoto keep(UUID id, String idempotencyKey) {
+      String key = key(idempotencyKey);
+      return call(false, h -> api.keepAiPhoto(id, key));
+    }
+
+    /** Discards an AI photo, with a random {@code Idempotency-Key}. */
+    public AiPhoto discard(UUID id) { return discard(id, null); }
+
+    /** Discards an AI photo; {@code idempotencyKey} may be {@code null}. */
+    public AiPhoto discard(UUID id, String idempotencyKey) {
+      String key = key(idempotencyKey);
+      return call(false, h -> api.discardAiPhoto(id, key));
+    }
+
+    /** One page of the backgrounds an AI republication can use. */
+    public AiRepublicationBackgroundPage backgrounds(Integer limit, String cursor) {
+      return call(false, h -> api.listAiRepublicationBackgrounds(limit, cursor, h));
+    }
+
+    /** Every background, page after page. */
+    public Iterable<AiRepublicationBackground> backgroundsAll(Integer limit) {
+      return new Paginator<>(cursor -> backgrounds(limit, cursor), p -> page(p.getData(), p.getNextCursor()));
+    }
   }
 
   /** The seller's marketplace accounts. */
@@ -285,6 +520,38 @@ public final class ControlResell {
     public AccountPage list(Integer limit, String cursor) { return call(false, h -> api.listAccounts(limit, cursor, h)); }
 
     public Account get(UUID id) { return call(false, h -> api.getAccount(id, h)); }
+
+    /** Deletes an account; {@code name} is the account's name, as a confirmation. */
+    public void delete(UUID id, String name) {
+      call(false, h -> {
+        api.deleteAccount(id, name, h);
+        return null;
+      });
+    }
+
+    /** Unlocks an account the seller locked. */
+    public void unlock(UUID id) {
+      call(false, h -> {
+        api.unlockAccount(id, h);
+        return null;
+      });
+    }
+
+    /** Lifts the restriction ControlResell put on an account. */
+    public void liftRestriction(UUID id) {
+      call(false, h -> {
+        api.liftAccountRestriction(id, h);
+        return null;
+      });
+    }
+
+    /** The closet promotion of an account. */
+    public ClosetPromotion closetPromotion(UUID id) { return call(false, h -> api.getClosetPromotion(id, h)); }
+
+    /** Turns the automatic closet promotion of an account on or off. */
+    public ClosetPromotion setClosetPromotionAuto(UUID id, ClosetPromotionAutoRequest request) {
+      return call(false, h -> api.setClosetPromotionAuto(id, request, h));
+    }
 
     /** Every account, page after page. */
     public Iterable<Account> listAll(Integer limit) {
@@ -356,6 +623,93 @@ public final class ControlResell {
       return call(false, h -> api.republishItem(id, key, body));
     }
 
+    /** Removes the item's listing from one marketplace account (a scheduled action, to follow like a publication). */
+    public ScheduledAction deleteListing(long id, UUID listingId) { return call(false, h -> api.deleteItemListing(id, listingId, h)); }
+
+    /** Updates the item's listings on the given accounts, with a random {@code Idempotency-Key}. */
+    public ScheduledAction updateListings(long id, UpdateListingsRequest request) { return updateListings(id, request, null); }
+
+    /** Updates the item's listings; {@code idempotencyKey} may be {@code null}. */
+    public ScheduledAction updateListings(long id, UpdateListingsRequest request, String idempotencyKey) {
+      String key = key(idempotencyKey);
+      return call(false, h -> api.updateItemListings(id, key, request));
+    }
+
+    /** Cancels a scheduled action of the item, with a random {@code Idempotency-Key}. */
+    public CanceledAction cancelAction(long id, CancelActionRequest request) { return cancelAction(id, request, null); }
+
+    /** Cancels a scheduled action of the item; {@code idempotencyKey} may be {@code null}. */
+    public CanceledAction cancelAction(long id, CancelActionRequest request, String idempotencyKey) {
+      String key = key(idempotencyKey);
+      return call(false, h -> api.cancelItemAction(id, key, request));
+    }
+
+    /** Updates the given fields of the item's listing on one platform (a {@code PATCH}). */
+    public PlatformListing updatePlatformListing(long id, String platform, PlatformListingUpdateRequest request) {
+      return call(false, h -> api.updatePlatformListing(id, platform, request, h));
+    }
+
+    /** One page of the history of an item; {@code limit} and {@code cursor} may be {@code null}. */
+    public ItemHistoryPage history(long id, Integer limit, String cursor) {
+      return call(false, h -> api.listItemHistory(id, limit, cursor, h));
+    }
+
+    /** Every entry of the history of an item, page after page. */
+    public Iterable<ItemHistoryEntry> historyAll(long id, Integer limit) {
+      return new Paginator<>(cursor -> history(id, limit, cursor), p -> page(p.getData(), p.getNextCursor()));
+    }
+
+    /** The price estimation of an item. */
+    public ItemPriceEstimation priceEstimation(long id) { return call(false, h -> api.getItemPriceEstimation(id, h)); }
+
+    /** The price estimation of an item under the given hypotheses (nothing is saved). */
+    public ItemPriceEstimation simulatePriceEstimation(long id, ItemPriceSimulationRequest request) {
+      return call(false, h -> api.simulateItemPriceEstimation(id, request, h));
+    }
+
+    /** Starts the AI analysis of an item, with a random {@code Idempotency-Key}. */
+    public ItemAnalysis analyze(long id, ItemAnalysisRequest request) { return analyze(id, request, null); }
+
+    /** Starts the AI analysis of an item; {@code idempotencyKey} may be {@code null}. */
+    public ItemAnalysis analyze(long id, ItemAnalysisRequest request, String idempotencyKey) {
+      String key = key(idempotencyKey);
+      return call(false, h -> api.analyzeItem(id, key, request));
+    }
+
+    /** The AI analysis of an item. */
+    public ItemAnalysis analysis(long id) { return call(false, h -> api.getItemAnalysis(id, h)); }
+
+    /** Starts the analysis of photos to create an item from them, with a random {@code Idempotency-Key}. */
+    public ItemAnalysis createFromPhotos(ItemFromPhotosRequest request) { return createFromPhotos(request, null); }
+
+    /** Starts the analysis of photos to create an item; {@code idempotencyKey} may be {@code null}. */
+    public ItemAnalysis createFromPhotos(ItemFromPhotosRequest request, String idempotencyKey) {
+      String key = key(idempotencyKey);
+      return call(false, h -> api.createItemFromPhotos(key, request));
+    }
+
+    public AiAnalysisSettings aiAnalysisSettings() { return call(false, h -> api.getAiAnalysisSettings(h)); }
+
+    public AiAnalysisSettings updateAiAnalysisSettings(AiAnalysisSettingsUpdateRequest request) {
+      return call(false, h -> api.updateAiAnalysisSettings(request, h));
+    }
+
+    /** What applying purchase prices to items would change (nothing is saved). */
+    public PurchasePriceSimulation simulatePurchasePrices(PurchasePriceSimulationRequest request) {
+      return call(false, h -> api.simulatePurchasePrices(request, h));
+    }
+
+    /** Applies purchase prices to items, with a random {@code Idempotency-Key}. */
+    public PurchasePriceApplication applyPurchasePrices(PurchasePriceApplicationRequest request) {
+      return applyPurchasePrices(request, null);
+    }
+
+    /** Applies purchase prices to items; {@code idempotencyKey} may be {@code null}. */
+    public PurchasePriceApplication applyPurchasePrices(PurchasePriceApplicationRequest request, String idempotencyKey) {
+      String key = key(idempotencyKey);
+      return call(false, h -> api.applyPurchasePrices(key, request));
+    }
+
     /** Every item, page after page, with the same filters. */
     public Iterable<Item> listAll(Integer limit, Boolean sold, UUID accountId) {
       return new Paginator<>(cursor -> list(limit, cursor, sold, accountId), p -> page(p.getData(), p.getNextCursor()));
@@ -416,6 +770,31 @@ public final class ControlResell {
       return call(false, h -> api.sendOffer(id, key, request));
     }
 
+    /** The items a conversation is about. */
+    public ConversationItemPage items(UUID id) { return call(false, h -> api.listConversationItems(id, h)); }
+
+    /** Accepts or rejects an offer of the buyer. */
+    public Message answerOffer(UUID id, UUID offerId, AnswerOfferRequest request) {
+      return call(false, h -> api.answerOffer(id, offerId, request, h));
+    }
+
+    /** Turns the AI answers of a conversation on or off. */
+    public Conversation setAi(UUID id, ConversationAiRequest request) { return call(false, h -> api.setConversationAi(id, request, h)); }
+
+    /** Asks for a shipping extension, with a random {@code Idempotency-Key}. */
+    public ShippingExtension requestShippingExtension(UUID id, ShippingExtensionRequest request) {
+      return requestShippingExtension(id, request, null);
+    }
+
+    /** Asks for a shipping extension; {@code idempotencyKey} may be {@code null}. */
+    public ShippingExtension requestShippingExtension(UUID id, ShippingExtensionRequest request, String idempotencyKey) {
+      String key = key(idempotencyKey);
+      return call(false, h -> api.requestShippingExtension(id, key, request));
+    }
+
+    /** The shipping extension of a conversation. */
+    public ShippingExtension shippingExtension(UUID id) { return call(false, h -> api.getShippingExtension(id, h)); }
+
     /** Every conversation, page after page, with the same filters. */
     public Iterable<Conversation> listAll(Integer limit, Boolean unread, UUID accountId, OffsetDateTime from,
         OffsetDateTime to) {
@@ -461,6 +840,23 @@ public final class ControlResell {
      */
     public OrderLabelPage labelsToShip(Integer limit, String cursor) {
       return call(false, h -> api.listLabelsToShip(limit, cursor, h));
+    }
+
+    /** The seller's shipping label settings. */
+    public LabelSettings labelSettings() { return call(false, h -> api.getLabelSettings(h)); }
+
+    /** Updates the shipping label settings. */
+    public LabelSettings updateLabelSettings(LabelSettingsUpdateRequest request) {
+      return call(false, h -> api.updateLabelSettings(request, h));
+    }
+
+    /** Makes the invoice of an order, with a random {@code Idempotency-Key}. */
+    public OrderInvoice makeInvoice(UUID id) { return makeInvoice(id, null); }
+
+    /** Makes the invoice of an order; {@code idempotencyKey} may be {@code null}. */
+    public OrderInvoice makeInvoice(UUID id, String idempotencyKey) {
+      String key = key(idempotencyKey);
+      return call(false, h -> api.makeOrderInvoice(id, key));
     }
 
     /** Every label still to ship, page after page. */

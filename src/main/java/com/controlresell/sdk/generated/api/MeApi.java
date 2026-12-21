@@ -19,7 +19,13 @@ import com.controlresell.sdk.generated.Configuration;
 import com.controlresell.sdk.generated.Pair;
 
 import com.controlresell.sdk.generated.model.ErrorResponse;
+import com.controlresell.sdk.generated.model.Goals;
+import com.controlresell.sdk.generated.model.GoalsUpdateRequest;
 import com.controlresell.sdk.generated.model.Me;
+import com.controlresell.sdk.generated.model.MeUpdateRequest;
+import com.controlresell.sdk.generated.model.Subscription;
+import com.controlresell.sdk.generated.model.SubscriptionCancellationRequest;
+import com.controlresell.sdk.generated.model.SubscriptionPauseRequest;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -164,6 +170,238 @@ public class MeApi {
   }
 
   /**
+   * Cancel the subscription at the end of the period paid
+   * Cancels the seller&#39;s subscription as the app&#39;s cancellation confirms it, with the reason the seller picked: it ends at the end of the period paid (during a pause, just before the planned resume), the accounts keep running until then, and a confirmation e-mail is sent. Nothing is refunded, no discount is offered. &#x60;DELETE /subscription/cancellation&#x60; withdraws it until that date. Sent again while it is set, it changes nothing. Refused like on the app&#39;s Subscription page, nothing changed: 409 &#x60;subscriptions_none&#x60; (no live subscription), &#x60;subscriptions_contact_support&#x60; (several). Also 409 &#x60;subscriptions_request_in_progress&#x60; (another subscription request of the seller is running: ask again) and &#x60;subscriptions_period_end_unsettled&#x60; (the new billing cycle is still being created: ask again in a minute). The answer is the subscription as &#x60;GET /subscription&#x60; reads it after the change. Requires &#x60;subscription:write&#x60;.
+   * @param subscriptionCancellationRequest  (required)
+   * @return Subscription
+   * @throws ApiException if fails to make API call
+   */
+  public Subscription cancelSubscription(@jakarta.annotation.Nonnull SubscriptionCancellationRequest subscriptionCancellationRequest) throws ApiException {
+    return cancelSubscription(subscriptionCancellationRequest, null);
+  }
+
+  /**
+   * Cancel the subscription at the end of the period paid
+   * Cancels the seller&#39;s subscription as the app&#39;s cancellation confirms it, with the reason the seller picked: it ends at the end of the period paid (during a pause, just before the planned resume), the accounts keep running until then, and a confirmation e-mail is sent. Nothing is refunded, no discount is offered. &#x60;DELETE /subscription/cancellation&#x60; withdraws it until that date. Sent again while it is set, it changes nothing. Refused like on the app&#39;s Subscription page, nothing changed: 409 &#x60;subscriptions_none&#x60; (no live subscription), &#x60;subscriptions_contact_support&#x60; (several). Also 409 &#x60;subscriptions_request_in_progress&#x60; (another subscription request of the seller is running: ask again) and &#x60;subscriptions_period_end_unsettled&#x60; (the new billing cycle is still being created: ask again in a minute). The answer is the subscription as &#x60;GET /subscription&#x60; reads it after the change. Requires &#x60;subscription:write&#x60;.
+   * @param subscriptionCancellationRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return Subscription
+   * @throws ApiException if fails to make API call
+   */
+  public Subscription cancelSubscription(@jakarta.annotation.Nonnull SubscriptionCancellationRequest subscriptionCancellationRequest, Map<String, String> headers) throws ApiException {
+    ApiResponse<Subscription> localVarResponse = cancelSubscriptionWithHttpInfo(subscriptionCancellationRequest, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Cancel the subscription at the end of the period paid
+   * Cancels the seller&#39;s subscription as the app&#39;s cancellation confirms it, with the reason the seller picked: it ends at the end of the period paid (during a pause, just before the planned resume), the accounts keep running until then, and a confirmation e-mail is sent. Nothing is refunded, no discount is offered. &#x60;DELETE /subscription/cancellation&#x60; withdraws it until that date. Sent again while it is set, it changes nothing. Refused like on the app&#39;s Subscription page, nothing changed: 409 &#x60;subscriptions_none&#x60; (no live subscription), &#x60;subscriptions_contact_support&#x60; (several). Also 409 &#x60;subscriptions_request_in_progress&#x60; (another subscription request of the seller is running: ask again) and &#x60;subscriptions_period_end_unsettled&#x60; (the new billing cycle is still being created: ask again in a minute). The answer is the subscription as &#x60;GET /subscription&#x60; reads it after the change. Requires &#x60;subscription:write&#x60;.
+   * @param subscriptionCancellationRequest  (required)
+   * @return ApiResponse&lt;Subscription&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Subscription> cancelSubscriptionWithHttpInfo(@jakarta.annotation.Nonnull SubscriptionCancellationRequest subscriptionCancellationRequest) throws ApiException {
+    return cancelSubscriptionWithHttpInfo(subscriptionCancellationRequest, null);
+  }
+
+  /**
+   * Cancel the subscription at the end of the period paid
+   * Cancels the seller&#39;s subscription as the app&#39;s cancellation confirms it, with the reason the seller picked: it ends at the end of the period paid (during a pause, just before the planned resume), the accounts keep running until then, and a confirmation e-mail is sent. Nothing is refunded, no discount is offered. &#x60;DELETE /subscription/cancellation&#x60; withdraws it until that date. Sent again while it is set, it changes nothing. Refused like on the app&#39;s Subscription page, nothing changed: 409 &#x60;subscriptions_none&#x60; (no live subscription), &#x60;subscriptions_contact_support&#x60; (several). Also 409 &#x60;subscriptions_request_in_progress&#x60; (another subscription request of the seller is running: ask again) and &#x60;subscriptions_period_end_unsettled&#x60; (the new billing cycle is still being created: ask again in a minute). The answer is the subscription as &#x60;GET /subscription&#x60; reads it after the change. Requires &#x60;subscription:write&#x60;.
+   * @param subscriptionCancellationRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Subscription&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Subscription> cancelSubscriptionWithHttpInfo(@jakarta.annotation.Nonnull SubscriptionCancellationRequest subscriptionCancellationRequest, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = cancelSubscriptionRequestBuilder(subscriptionCancellationRequest, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("cancelSubscription", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<Subscription>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        Subscription responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<Subscription>() {});
+        
+
+        return new ApiResponse<Subscription>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder cancelSubscriptionRequestBuilder(@jakarta.annotation.Nonnull SubscriptionCancellationRequest subscriptionCancellationRequest, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'subscriptionCancellationRequest' is set
+    if (subscriptionCancellationRequest == null) {
+      throw new ApiException(400, "Missing the required parameter 'subscriptionCancellationRequest' when calling cancelSubscription");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/public/v1/subscription/cancellation";
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(subscriptionCancellationRequest);
+      localVarRequestBuilder.method("PUT", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * Read the seller&#39;s goals
+   * The seller&#39;s goals, as Settings › My goals shows them in the app. A goal is &#x60;null&#x60; until set, never a zero: &#x60;monthlyRevenue&#x60;, the revenue to reach each calendar month, an amount in &#x60;EUR&#x60; from 1 to 1,000,000; &#x60;dailyPublications&#x60;, the publications to reach each day, a whole number from 1 to 500. They only change what the app&#39;s goal widgets show: nothing is published or sent. Open to every API key, whatever its scopes.
+   * @return Goals
+   * @throws ApiException if fails to make API call
+   */
+  public Goals getGoals() throws ApiException {
+    return getGoals(null);
+  }
+
+  /**
+   * Read the seller&#39;s goals
+   * The seller&#39;s goals, as Settings › My goals shows them in the app. A goal is &#x60;null&#x60; until set, never a zero: &#x60;monthlyRevenue&#x60;, the revenue to reach each calendar month, an amount in &#x60;EUR&#x60; from 1 to 1,000,000; &#x60;dailyPublications&#x60;, the publications to reach each day, a whole number from 1 to 500. They only change what the app&#39;s goal widgets show: nothing is published or sent. Open to every API key, whatever its scopes.
+   * @param headers Optional headers to include in the request
+   * @return Goals
+   * @throws ApiException if fails to make API call
+   */
+  public Goals getGoals(Map<String, String> headers) throws ApiException {
+    ApiResponse<Goals> localVarResponse = getGoalsWithHttpInfo(headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Read the seller&#39;s goals
+   * The seller&#39;s goals, as Settings › My goals shows them in the app. A goal is &#x60;null&#x60; until set, never a zero: &#x60;monthlyRevenue&#x60;, the revenue to reach each calendar month, an amount in &#x60;EUR&#x60; from 1 to 1,000,000; &#x60;dailyPublications&#x60;, the publications to reach each day, a whole number from 1 to 500. They only change what the app&#39;s goal widgets show: nothing is published or sent. Open to every API key, whatever its scopes.
+   * @return ApiResponse&lt;Goals&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Goals> getGoalsWithHttpInfo() throws ApiException {
+    return getGoalsWithHttpInfo(null);
+  }
+
+  /**
+   * Read the seller&#39;s goals
+   * The seller&#39;s goals, as Settings › My goals shows them in the app. A goal is &#x60;null&#x60; until set, never a zero: &#x60;monthlyRevenue&#x60;, the revenue to reach each calendar month, an amount in &#x60;EUR&#x60; from 1 to 1,000,000; &#x60;dailyPublications&#x60;, the publications to reach each day, a whole number from 1 to 500. They only change what the app&#39;s goal widgets show: nothing is published or sent. Open to every API key, whatever its scopes.
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Goals&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Goals> getGoalsWithHttpInfo(Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = getGoalsRequestBuilder(headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("getGoals", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<Goals>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        Goals responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<Goals>() {});
+        
+
+        return new ApiResponse<Goals>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder getGoalsRequestBuilder(Map<String, String> headers) throws ApiException {
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/public/v1/goals";
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
    * The seller the credential acts for
    * The one route a plan without the public API can call.
    * @return Me
@@ -261,6 +499,702 @@ public class MeApi {
     localVarRequestBuilder.header("Accept", "application/json");
 
     localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * Read the seller&#39;s subscription
+   * The seller&#39;s subscription: its state and dates (trial, renewal, scheduled cancellation or pause), the plans and add-ons held, each limit with what is used, and the features included. Open to every API key, whatever its scopes.
+   * @return Subscription
+   * @throws ApiException if fails to make API call
+   */
+  public Subscription getSubscription() throws ApiException {
+    return getSubscription(null);
+  }
+
+  /**
+   * Read the seller&#39;s subscription
+   * The seller&#39;s subscription: its state and dates (trial, renewal, scheduled cancellation or pause), the plans and add-ons held, each limit with what is used, and the features included. Open to every API key, whatever its scopes.
+   * @param headers Optional headers to include in the request
+   * @return Subscription
+   * @throws ApiException if fails to make API call
+   */
+  public Subscription getSubscription(Map<String, String> headers) throws ApiException {
+    ApiResponse<Subscription> localVarResponse = getSubscriptionWithHttpInfo(headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Read the seller&#39;s subscription
+   * The seller&#39;s subscription: its state and dates (trial, renewal, scheduled cancellation or pause), the plans and add-ons held, each limit with what is used, and the features included. Open to every API key, whatever its scopes.
+   * @return ApiResponse&lt;Subscription&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Subscription> getSubscriptionWithHttpInfo() throws ApiException {
+    return getSubscriptionWithHttpInfo(null);
+  }
+
+  /**
+   * Read the seller&#39;s subscription
+   * The seller&#39;s subscription: its state and dates (trial, renewal, scheduled cancellation or pause), the plans and add-ons held, each limit with what is used, and the features included. Open to every API key, whatever its scopes.
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Subscription&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Subscription> getSubscriptionWithHttpInfo(Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = getSubscriptionRequestBuilder(headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("getSubscription", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<Subscription>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        Subscription responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<Subscription>() {});
+        
+
+        return new ApiResponse<Subscription>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder getSubscriptionRequestBuilder(Map<String, String> headers) throws ApiException {
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/public/v1/subscription";
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * Pause the subscription for 1 or 2 months
+   * Pauses the seller&#39;s subscription as « Mettre en pause » in the app: the pause starts at the end of the period paid (until then the state stays &#x60;ACTIVE&#x60;, with &#x60;pauseStartsAt&#x60; and &#x60;resumesAt&#x60;), then 1 or 2 months go without an invoice, the marketplace accounts are disconnected and the AI stops; stock, listings and settings are kept, and billing resumes on its own at &#x60;resumesAt&#x60;. Only a plainly active monthly subscription is paused: in a trial, unpaid, cancelling, annual, or already paused or about to be, it is refused (409 &#x60;subscriptions_not_pausable&#x60;), except the same pause sent again, answered as set; another length than 1 or 2 months is refused (400 &#x60;subscriptions_invalid_pause_duration&#x60;). Refused like on the app&#39;s Subscription page, nothing changed: 409 &#x60;subscriptions_none&#x60; (no live subscription), &#x60;subscriptions_contact_support&#x60; (several). The answer is the subscription as &#x60;GET /subscription&#x60; reads it after the change. Requires &#x60;subscription:write&#x60;.
+   * @param subscriptionPauseRequest  (required)
+   * @return Subscription
+   * @throws ApiException if fails to make API call
+   */
+  public Subscription pauseSubscription(@jakarta.annotation.Nonnull SubscriptionPauseRequest subscriptionPauseRequest) throws ApiException {
+    return pauseSubscription(subscriptionPauseRequest, null);
+  }
+
+  /**
+   * Pause the subscription for 1 or 2 months
+   * Pauses the seller&#39;s subscription as « Mettre en pause » in the app: the pause starts at the end of the period paid (until then the state stays &#x60;ACTIVE&#x60;, with &#x60;pauseStartsAt&#x60; and &#x60;resumesAt&#x60;), then 1 or 2 months go without an invoice, the marketplace accounts are disconnected and the AI stops; stock, listings and settings are kept, and billing resumes on its own at &#x60;resumesAt&#x60;. Only a plainly active monthly subscription is paused: in a trial, unpaid, cancelling, annual, or already paused or about to be, it is refused (409 &#x60;subscriptions_not_pausable&#x60;), except the same pause sent again, answered as set; another length than 1 or 2 months is refused (400 &#x60;subscriptions_invalid_pause_duration&#x60;). Refused like on the app&#39;s Subscription page, nothing changed: 409 &#x60;subscriptions_none&#x60; (no live subscription), &#x60;subscriptions_contact_support&#x60; (several). The answer is the subscription as &#x60;GET /subscription&#x60; reads it after the change. Requires &#x60;subscription:write&#x60;.
+   * @param subscriptionPauseRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return Subscription
+   * @throws ApiException if fails to make API call
+   */
+  public Subscription pauseSubscription(@jakarta.annotation.Nonnull SubscriptionPauseRequest subscriptionPauseRequest, Map<String, String> headers) throws ApiException {
+    ApiResponse<Subscription> localVarResponse = pauseSubscriptionWithHttpInfo(subscriptionPauseRequest, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Pause the subscription for 1 or 2 months
+   * Pauses the seller&#39;s subscription as « Mettre en pause » in the app: the pause starts at the end of the period paid (until then the state stays &#x60;ACTIVE&#x60;, with &#x60;pauseStartsAt&#x60; and &#x60;resumesAt&#x60;), then 1 or 2 months go without an invoice, the marketplace accounts are disconnected and the AI stops; stock, listings and settings are kept, and billing resumes on its own at &#x60;resumesAt&#x60;. Only a plainly active monthly subscription is paused: in a trial, unpaid, cancelling, annual, or already paused or about to be, it is refused (409 &#x60;subscriptions_not_pausable&#x60;), except the same pause sent again, answered as set; another length than 1 or 2 months is refused (400 &#x60;subscriptions_invalid_pause_duration&#x60;). Refused like on the app&#39;s Subscription page, nothing changed: 409 &#x60;subscriptions_none&#x60; (no live subscription), &#x60;subscriptions_contact_support&#x60; (several). The answer is the subscription as &#x60;GET /subscription&#x60; reads it after the change. Requires &#x60;subscription:write&#x60;.
+   * @param subscriptionPauseRequest  (required)
+   * @return ApiResponse&lt;Subscription&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Subscription> pauseSubscriptionWithHttpInfo(@jakarta.annotation.Nonnull SubscriptionPauseRequest subscriptionPauseRequest) throws ApiException {
+    return pauseSubscriptionWithHttpInfo(subscriptionPauseRequest, null);
+  }
+
+  /**
+   * Pause the subscription for 1 or 2 months
+   * Pauses the seller&#39;s subscription as « Mettre en pause » in the app: the pause starts at the end of the period paid (until then the state stays &#x60;ACTIVE&#x60;, with &#x60;pauseStartsAt&#x60; and &#x60;resumesAt&#x60;), then 1 or 2 months go without an invoice, the marketplace accounts are disconnected and the AI stops; stock, listings and settings are kept, and billing resumes on its own at &#x60;resumesAt&#x60;. Only a plainly active monthly subscription is paused: in a trial, unpaid, cancelling, annual, or already paused or about to be, it is refused (409 &#x60;subscriptions_not_pausable&#x60;), except the same pause sent again, answered as set; another length than 1 or 2 months is refused (400 &#x60;subscriptions_invalid_pause_duration&#x60;). Refused like on the app&#39;s Subscription page, nothing changed: 409 &#x60;subscriptions_none&#x60; (no live subscription), &#x60;subscriptions_contact_support&#x60; (several). The answer is the subscription as &#x60;GET /subscription&#x60; reads it after the change. Requires &#x60;subscription:write&#x60;.
+   * @param subscriptionPauseRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Subscription&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Subscription> pauseSubscriptionWithHttpInfo(@jakarta.annotation.Nonnull SubscriptionPauseRequest subscriptionPauseRequest, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = pauseSubscriptionRequestBuilder(subscriptionPauseRequest, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("pauseSubscription", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<Subscription>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        Subscription responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<Subscription>() {});
+        
+
+        return new ApiResponse<Subscription>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder pauseSubscriptionRequestBuilder(@jakarta.annotation.Nonnull SubscriptionPauseRequest subscriptionPauseRequest, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'subscriptionPauseRequest' is set
+    if (subscriptionPauseRequest == null) {
+      throw new ApiException(400, "Missing the required parameter 'subscriptionPauseRequest' when calling pauseSubscription");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/public/v1/subscription/pause";
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(subscriptionPauseRequest);
+      localVarRequestBuilder.method("PUT", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * End the pause, or cancel it before it starts
+   * Ends the pause of the seller&#39;s subscription, as the app does: a pause that has not started yet is cancelled (« Annuler la pause »), nothing is billed; a running pause ends now (« Reprendre maintenant »): **a new cycle starts today and is billed in full today**, and the marketplace accounts are reconnected by the seller. Refused while a cancellation made during the pause stands (409 &#x60;subscriptions_resume_not_allowed&#x60;: withdraw it first). Without a pause, nothing changes. The answer is the subscription as &#x60;GET /subscription&#x60; reads it after the change. Requires &#x60;subscription:write&#x60;.
+   * @return Subscription
+   * @throws ApiException if fails to make API call
+   */
+  public Subscription resumeSubscription() throws ApiException {
+    return resumeSubscription(null);
+  }
+
+  /**
+   * End the pause, or cancel it before it starts
+   * Ends the pause of the seller&#39;s subscription, as the app does: a pause that has not started yet is cancelled (« Annuler la pause »), nothing is billed; a running pause ends now (« Reprendre maintenant »): **a new cycle starts today and is billed in full today**, and the marketplace accounts are reconnected by the seller. Refused while a cancellation made during the pause stands (409 &#x60;subscriptions_resume_not_allowed&#x60;: withdraw it first). Without a pause, nothing changes. The answer is the subscription as &#x60;GET /subscription&#x60; reads it after the change. Requires &#x60;subscription:write&#x60;.
+   * @param headers Optional headers to include in the request
+   * @return Subscription
+   * @throws ApiException if fails to make API call
+   */
+  public Subscription resumeSubscription(Map<String, String> headers) throws ApiException {
+    ApiResponse<Subscription> localVarResponse = resumeSubscriptionWithHttpInfo(headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * End the pause, or cancel it before it starts
+   * Ends the pause of the seller&#39;s subscription, as the app does: a pause that has not started yet is cancelled (« Annuler la pause »), nothing is billed; a running pause ends now (« Reprendre maintenant »): **a new cycle starts today and is billed in full today**, and the marketplace accounts are reconnected by the seller. Refused while a cancellation made during the pause stands (409 &#x60;subscriptions_resume_not_allowed&#x60;: withdraw it first). Without a pause, nothing changes. The answer is the subscription as &#x60;GET /subscription&#x60; reads it after the change. Requires &#x60;subscription:write&#x60;.
+   * @return ApiResponse&lt;Subscription&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Subscription> resumeSubscriptionWithHttpInfo() throws ApiException {
+    return resumeSubscriptionWithHttpInfo(null);
+  }
+
+  /**
+   * End the pause, or cancel it before it starts
+   * Ends the pause of the seller&#39;s subscription, as the app does: a pause that has not started yet is cancelled (« Annuler la pause »), nothing is billed; a running pause ends now (« Reprendre maintenant »): **a new cycle starts today and is billed in full today**, and the marketplace accounts are reconnected by the seller. Refused while a cancellation made during the pause stands (409 &#x60;subscriptions_resume_not_allowed&#x60;: withdraw it first). Without a pause, nothing changes. The answer is the subscription as &#x60;GET /subscription&#x60; reads it after the change. Requires &#x60;subscription:write&#x60;.
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Subscription&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Subscription> resumeSubscriptionWithHttpInfo(Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = resumeSubscriptionRequestBuilder(headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("resumeSubscription", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<Subscription>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        Subscription responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<Subscription>() {});
+        
+
+        return new ApiResponse<Subscription>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder resumeSubscriptionRequestBuilder(Map<String, String> headers) throws ApiException {
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/public/v1/subscription/pause";
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("DELETE", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * Withdraw the scheduled cancellation
+   * Withdraws the scheduled cancellation of the seller&#39;s subscription, as « Annuler ma résiliation » in the app, as long as its date has not passed: every end set on the live subscription is lifted, one set outside the app included, and it renews again (&#x60;PAUSED&#x60; stays paused, &#x60;GRACE_PERIOD&#x60; stays unpaid). Nothing is billed now. Without a scheduled cancellation, nothing changes. The answer is the subscription as &#x60;GET /subscription&#x60; reads it after the change. Requires &#x60;subscription:write&#x60;.
+   * @return Subscription
+   * @throws ApiException if fails to make API call
+   */
+  public Subscription undoSubscriptionCancellation() throws ApiException {
+    return undoSubscriptionCancellation(null);
+  }
+
+  /**
+   * Withdraw the scheduled cancellation
+   * Withdraws the scheduled cancellation of the seller&#39;s subscription, as « Annuler ma résiliation » in the app, as long as its date has not passed: every end set on the live subscription is lifted, one set outside the app included, and it renews again (&#x60;PAUSED&#x60; stays paused, &#x60;GRACE_PERIOD&#x60; stays unpaid). Nothing is billed now. Without a scheduled cancellation, nothing changes. The answer is the subscription as &#x60;GET /subscription&#x60; reads it after the change. Requires &#x60;subscription:write&#x60;.
+   * @param headers Optional headers to include in the request
+   * @return Subscription
+   * @throws ApiException if fails to make API call
+   */
+  public Subscription undoSubscriptionCancellation(Map<String, String> headers) throws ApiException {
+    ApiResponse<Subscription> localVarResponse = undoSubscriptionCancellationWithHttpInfo(headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Withdraw the scheduled cancellation
+   * Withdraws the scheduled cancellation of the seller&#39;s subscription, as « Annuler ma résiliation » in the app, as long as its date has not passed: every end set on the live subscription is lifted, one set outside the app included, and it renews again (&#x60;PAUSED&#x60; stays paused, &#x60;GRACE_PERIOD&#x60; stays unpaid). Nothing is billed now. Without a scheduled cancellation, nothing changes. The answer is the subscription as &#x60;GET /subscription&#x60; reads it after the change. Requires &#x60;subscription:write&#x60;.
+   * @return ApiResponse&lt;Subscription&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Subscription> undoSubscriptionCancellationWithHttpInfo() throws ApiException {
+    return undoSubscriptionCancellationWithHttpInfo(null);
+  }
+
+  /**
+   * Withdraw the scheduled cancellation
+   * Withdraws the scheduled cancellation of the seller&#39;s subscription, as « Annuler ma résiliation » in the app, as long as its date has not passed: every end set on the live subscription is lifted, one set outside the app included, and it renews again (&#x60;PAUSED&#x60; stays paused, &#x60;GRACE_PERIOD&#x60; stays unpaid). Nothing is billed now. Without a scheduled cancellation, nothing changes. The answer is the subscription as &#x60;GET /subscription&#x60; reads it after the change. Requires &#x60;subscription:write&#x60;.
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Subscription&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Subscription> undoSubscriptionCancellationWithHttpInfo(Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = undoSubscriptionCancellationRequestBuilder(headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("undoSubscriptionCancellation", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<Subscription>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        Subscription responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<Subscription>() {});
+        
+
+        return new ApiResponse<Subscription>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder undoSubscriptionCancellationRequestBuilder(Map<String, String> headers) throws ApiException {
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/public/v1/subscription/cancellation";
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("DELETE", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * Change the seller&#39;s goals
+   * Changes the seller&#39;s goals, as Settings › My goals saves them in the app, with a JSON merge patch: a goal left out keeps its value, a goal set to &#x60;null&#x60; is cleared. A goal is &#x60;null&#x60; until set, never a zero: &#x60;monthlyRevenue&#x60;, the revenue to reach each calendar month, an amount in &#x60;EUR&#x60; from 1 to 1,000,000; &#x60;dailyPublications&#x60;, the publications to reach each day, a whole number from 1 to 500. They only change what the app&#39;s goal widgets show: nothing is published or sent. A goal out of its bounds is refused (&#x60;invalid_goal&#x60;, &#x60;params.field&#x60;) and nothing is written. Requires &#x60;items:write&#x60;.
+   * @param goalsUpdateRequest  (required)
+   * @return Goals
+   * @throws ApiException if fails to make API call
+   */
+  public Goals updateGoals(@jakarta.annotation.Nonnull GoalsUpdateRequest goalsUpdateRequest) throws ApiException {
+    return updateGoals(goalsUpdateRequest, null);
+  }
+
+  /**
+   * Change the seller&#39;s goals
+   * Changes the seller&#39;s goals, as Settings › My goals saves them in the app, with a JSON merge patch: a goal left out keeps its value, a goal set to &#x60;null&#x60; is cleared. A goal is &#x60;null&#x60; until set, never a zero: &#x60;monthlyRevenue&#x60;, the revenue to reach each calendar month, an amount in &#x60;EUR&#x60; from 1 to 1,000,000; &#x60;dailyPublications&#x60;, the publications to reach each day, a whole number from 1 to 500. They only change what the app&#39;s goal widgets show: nothing is published or sent. A goal out of its bounds is refused (&#x60;invalid_goal&#x60;, &#x60;params.field&#x60;) and nothing is written. Requires &#x60;items:write&#x60;.
+   * @param goalsUpdateRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return Goals
+   * @throws ApiException if fails to make API call
+   */
+  public Goals updateGoals(@jakarta.annotation.Nonnull GoalsUpdateRequest goalsUpdateRequest, Map<String, String> headers) throws ApiException {
+    ApiResponse<Goals> localVarResponse = updateGoalsWithHttpInfo(goalsUpdateRequest, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Change the seller&#39;s goals
+   * Changes the seller&#39;s goals, as Settings › My goals saves them in the app, with a JSON merge patch: a goal left out keeps its value, a goal set to &#x60;null&#x60; is cleared. A goal is &#x60;null&#x60; until set, never a zero: &#x60;monthlyRevenue&#x60;, the revenue to reach each calendar month, an amount in &#x60;EUR&#x60; from 1 to 1,000,000; &#x60;dailyPublications&#x60;, the publications to reach each day, a whole number from 1 to 500. They only change what the app&#39;s goal widgets show: nothing is published or sent. A goal out of its bounds is refused (&#x60;invalid_goal&#x60;, &#x60;params.field&#x60;) and nothing is written. Requires &#x60;items:write&#x60;.
+   * @param goalsUpdateRequest  (required)
+   * @return ApiResponse&lt;Goals&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Goals> updateGoalsWithHttpInfo(@jakarta.annotation.Nonnull GoalsUpdateRequest goalsUpdateRequest) throws ApiException {
+    return updateGoalsWithHttpInfo(goalsUpdateRequest, null);
+  }
+
+  /**
+   * Change the seller&#39;s goals
+   * Changes the seller&#39;s goals, as Settings › My goals saves them in the app, with a JSON merge patch: a goal left out keeps its value, a goal set to &#x60;null&#x60; is cleared. A goal is &#x60;null&#x60; until set, never a zero: &#x60;monthlyRevenue&#x60;, the revenue to reach each calendar month, an amount in &#x60;EUR&#x60; from 1 to 1,000,000; &#x60;dailyPublications&#x60;, the publications to reach each day, a whole number from 1 to 500. They only change what the app&#39;s goal widgets show: nothing is published or sent. A goal out of its bounds is refused (&#x60;invalid_goal&#x60;, &#x60;params.field&#x60;) and nothing is written. Requires &#x60;items:write&#x60;.
+   * @param goalsUpdateRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Goals&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Goals> updateGoalsWithHttpInfo(@jakarta.annotation.Nonnull GoalsUpdateRequest goalsUpdateRequest, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = updateGoalsRequestBuilder(goalsUpdateRequest, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("updateGoals", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<Goals>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        Goals responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<Goals>() {});
+        
+
+        return new ApiResponse<Goals>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder updateGoalsRequestBuilder(@jakarta.annotation.Nonnull GoalsUpdateRequest goalsUpdateRequest, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'goalsUpdateRequest' is set
+    if (goalsUpdateRequest == null) {
+      throw new ApiException(400, "Missing the required parameter 'goalsUpdateRequest' when calling updateGoals");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/public/v1/goals";
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(goalsUpdateRequest);
+      localVarRequestBuilder.method("PATCH", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * Change the seller&#39;s username or language
+   * Changes the seller&#39;s username (the pseudonym the app shows in its rankings) or the language of their account (the one their notifications and e-mails are written in), as the app&#39;s Settings change them. A field left out keeps its value; neither can be cleared. The username is 3 to 12 letters without accent, digits, &#x60;-&#x60; or &#x60;_&#x60; (&#x60;users_username_invalid&#x60; otherwise); the language one of de, en, es, fr, it, nl, pl, pt (&#x60;users_language_invalid&#x60; otherwise); nothing is written then. An app where the seller picked a language by hand keeps showing that one. Requires &#x60;items:write&#x60;.
+   * @param meUpdateRequest  (required)
+   * @return Me
+   * @throws ApiException if fails to make API call
+   */
+  public Me updateMe(@jakarta.annotation.Nonnull MeUpdateRequest meUpdateRequest) throws ApiException {
+    return updateMe(meUpdateRequest, null);
+  }
+
+  /**
+   * Change the seller&#39;s username or language
+   * Changes the seller&#39;s username (the pseudonym the app shows in its rankings) or the language of their account (the one their notifications and e-mails are written in), as the app&#39;s Settings change them. A field left out keeps its value; neither can be cleared. The username is 3 to 12 letters without accent, digits, &#x60;-&#x60; or &#x60;_&#x60; (&#x60;users_username_invalid&#x60; otherwise); the language one of de, en, es, fr, it, nl, pl, pt (&#x60;users_language_invalid&#x60; otherwise); nothing is written then. An app where the seller picked a language by hand keeps showing that one. Requires &#x60;items:write&#x60;.
+   * @param meUpdateRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return Me
+   * @throws ApiException if fails to make API call
+   */
+  public Me updateMe(@jakarta.annotation.Nonnull MeUpdateRequest meUpdateRequest, Map<String, String> headers) throws ApiException {
+    ApiResponse<Me> localVarResponse = updateMeWithHttpInfo(meUpdateRequest, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Change the seller&#39;s username or language
+   * Changes the seller&#39;s username (the pseudonym the app shows in its rankings) or the language of their account (the one their notifications and e-mails are written in), as the app&#39;s Settings change them. A field left out keeps its value; neither can be cleared. The username is 3 to 12 letters without accent, digits, &#x60;-&#x60; or &#x60;_&#x60; (&#x60;users_username_invalid&#x60; otherwise); the language one of de, en, es, fr, it, nl, pl, pt (&#x60;users_language_invalid&#x60; otherwise); nothing is written then. An app where the seller picked a language by hand keeps showing that one. Requires &#x60;items:write&#x60;.
+   * @param meUpdateRequest  (required)
+   * @return ApiResponse&lt;Me&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Me> updateMeWithHttpInfo(@jakarta.annotation.Nonnull MeUpdateRequest meUpdateRequest) throws ApiException {
+    return updateMeWithHttpInfo(meUpdateRequest, null);
+  }
+
+  /**
+   * Change the seller&#39;s username or language
+   * Changes the seller&#39;s username (the pseudonym the app shows in its rankings) or the language of their account (the one their notifications and e-mails are written in), as the app&#39;s Settings change them. A field left out keeps its value; neither can be cleared. The username is 3 to 12 letters without accent, digits, &#x60;-&#x60; or &#x60;_&#x60; (&#x60;users_username_invalid&#x60; otherwise); the language one of de, en, es, fr, it, nl, pl, pt (&#x60;users_language_invalid&#x60; otherwise); nothing is written then. An app where the seller picked a language by hand keeps showing that one. Requires &#x60;items:write&#x60;.
+   * @param meUpdateRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Me&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Me> updateMeWithHttpInfo(@jakarta.annotation.Nonnull MeUpdateRequest meUpdateRequest, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = updateMeRequestBuilder(meUpdateRequest, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("updateMe", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<Me>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        Me responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<Me>() {});
+        
+
+        return new ApiResponse<Me>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder updateMeRequestBuilder(@jakarta.annotation.Nonnull MeUpdateRequest meUpdateRequest, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'meUpdateRequest' is set
+    if (meUpdateRequest == null) {
+      throw new ApiException(400, "Missing the required parameter 'meUpdateRequest' when calling updateMe");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/public/v1/me";
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(meUpdateRequest);
+      localVarRequestBuilder.method("PATCH", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }

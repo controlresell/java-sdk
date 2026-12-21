@@ -4,13 +4,13 @@ Java client for the [ControlResell](https://controlresell.com) public API (Java 
 
 ## Install
 
-From the 1.0.0 release, on Maven Central:
+From the 1.1.0 release, on Maven Central:
 
 ```xml
 <dependency>
   <groupId>com.controlresell</groupId>
   <artifactId>java-sdk</artifactId>
-  <version>1.0.0</version>
+  <version>1.1.0</version>
 </dependency>
 ```
 
@@ -48,6 +48,14 @@ CreatedWebhookEndpoint created = client.webhooks().createEndpoint(
 System.out.println(created.getSecret()); // the signing secret, shown once (webhooks().secret(id) reads it again)
 for (WebhookEvent event : client.webhooks().eventsAll(null, null, List.of("item.sold"))) {
   System.out.println(event.getType() + " " + event.getData().get("itemId"));
+}
+
+// More resources, same conventions (typed requests, pagination iterators, an optional Idempotency-Key on every POST):
+// me() (update, subscription, goals), accounts() (delete, unlock, liftRestriction, closetPromotion), items() (analysis, history,
+// priceEstimation, updateListings, cancelAction, purchase prices), conversations() (items, answerOffer, setAi, shippingExtension),
+// orders() (labelSettings, makeInvoice), notifications(), savedFilters(), activity(), aiPhotos() and files().importFromUrl.
+for (ActivityEvent event : client.activity().listAll(null, null, null, null, null)) {
+  System.out.println(event.getKind());
 }
 ```
 

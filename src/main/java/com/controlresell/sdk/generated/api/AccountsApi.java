@@ -20,6 +20,8 @@ import com.controlresell.sdk.generated.Pair;
 
 import com.controlresell.sdk.generated.model.Account;
 import com.controlresell.sdk.generated.model.AccountPage;
+import com.controlresell.sdk.generated.model.ClosetPromotion;
+import com.controlresell.sdk.generated.model.ClosetPromotionAutoRequest;
 import com.controlresell.sdk.generated.model.ErrorResponse;
 import java.util.UUID;
 
@@ -166,6 +168,133 @@ public class AccountsApi {
   }
 
   /**
+   * Delete a marketplace account
+   * Deletes one of the seller&#39;s marketplace accounts from ControlResell, exactly as the app&#39;s « Supprimer » on the accounts screen and the MCP tool &#x60;delete_account&#x60; do. &#x60;name&#x60; must be the account&#39;s &#x60;name&#x60; as &#x60;GET /accounts/{id}&#x60; gives it, letter for letter and case included (spaces around it ignored): absent or written otherwise, nothing is deleted (&#x60;422 account_name_mismatch&#x60;). An account without a name, or with the same name as another of the seller&#39;s accounts on the same platform, is not deleted this way (&#x60;422 account_name_not_distinct&#x60;): the seller deletes it in the app. It cannot be undone: ControlResell no longer publishes, republishes nor answers anything on the account, and its scheduled publications and republications are cancelled (the transfers of its items to another account are kept); its listings stay online on the marketplace, but the stock and the statistics no longer follow them; its items stay in the stock and can be transferred to another account. Connecting the account again makes a new account. No &#x60;Idempotency-Key&#x60; is needed: a second call is a 404. Requires &#x60;accounts:delete&#x60;.
+   * @param id The account&#39;s identifier, a UUID. (required)
+   * @param name The account&#39;s &#x60;name&#x60;, letter for letter, case included. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteAccount(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull String name) throws ApiException {
+    deleteAccount(id, name, null);
+  }
+
+  /**
+   * Delete a marketplace account
+   * Deletes one of the seller&#39;s marketplace accounts from ControlResell, exactly as the app&#39;s « Supprimer » on the accounts screen and the MCP tool &#x60;delete_account&#x60; do. &#x60;name&#x60; must be the account&#39;s &#x60;name&#x60; as &#x60;GET /accounts/{id}&#x60; gives it, letter for letter and case included (spaces around it ignored): absent or written otherwise, nothing is deleted (&#x60;422 account_name_mismatch&#x60;). An account without a name, or with the same name as another of the seller&#39;s accounts on the same platform, is not deleted this way (&#x60;422 account_name_not_distinct&#x60;): the seller deletes it in the app. It cannot be undone: ControlResell no longer publishes, republishes nor answers anything on the account, and its scheduled publications and republications are cancelled (the transfers of its items to another account are kept); its listings stay online on the marketplace, but the stock and the statistics no longer follow them; its items stay in the stock and can be transferred to another account. Connecting the account again makes a new account. No &#x60;Idempotency-Key&#x60; is needed: a second call is a 404. Requires &#x60;accounts:delete&#x60;.
+   * @param id The account&#39;s identifier, a UUID. (required)
+   * @param name The account&#39;s &#x60;name&#x60;, letter for letter, case included. (required)
+   * @param headers Optional headers to include in the request
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteAccount(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull String name, Map<String, String> headers) throws ApiException {
+    deleteAccountWithHttpInfo(id, name, headers);
+  }
+
+  /**
+   * Delete a marketplace account
+   * Deletes one of the seller&#39;s marketplace accounts from ControlResell, exactly as the app&#39;s « Supprimer » on the accounts screen and the MCP tool &#x60;delete_account&#x60; do. &#x60;name&#x60; must be the account&#39;s &#x60;name&#x60; as &#x60;GET /accounts/{id}&#x60; gives it, letter for letter and case included (spaces around it ignored): absent or written otherwise, nothing is deleted (&#x60;422 account_name_mismatch&#x60;). An account without a name, or with the same name as another of the seller&#39;s accounts on the same platform, is not deleted this way (&#x60;422 account_name_not_distinct&#x60;): the seller deletes it in the app. It cannot be undone: ControlResell no longer publishes, republishes nor answers anything on the account, and its scheduled publications and republications are cancelled (the transfers of its items to another account are kept); its listings stay online on the marketplace, but the stock and the statistics no longer follow them; its items stay in the stock and can be transferred to another account. Connecting the account again makes a new account. No &#x60;Idempotency-Key&#x60; is needed: a second call is a 404. Requires &#x60;accounts:delete&#x60;.
+   * @param id The account&#39;s identifier, a UUID. (required)
+   * @param name The account&#39;s &#x60;name&#x60;, letter for letter, case included. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Void> deleteAccountWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull String name) throws ApiException {
+    return deleteAccountWithHttpInfo(id, name, null);
+  }
+
+  /**
+   * Delete a marketplace account
+   * Deletes one of the seller&#39;s marketplace accounts from ControlResell, exactly as the app&#39;s « Supprimer » on the accounts screen and the MCP tool &#x60;delete_account&#x60; do. &#x60;name&#x60; must be the account&#39;s &#x60;name&#x60; as &#x60;GET /accounts/{id}&#x60; gives it, letter for letter and case included (spaces around it ignored): absent or written otherwise, nothing is deleted (&#x60;422 account_name_mismatch&#x60;). An account without a name, or with the same name as another of the seller&#39;s accounts on the same platform, is not deleted this way (&#x60;422 account_name_not_distinct&#x60;): the seller deletes it in the app. It cannot be undone: ControlResell no longer publishes, republishes nor answers anything on the account, and its scheduled publications and republications are cancelled (the transfers of its items to another account are kept); its listings stay online on the marketplace, but the stock and the statistics no longer follow them; its items stay in the stock and can be transferred to another account. Connecting the account again makes a new account. No &#x60;Idempotency-Key&#x60; is needed: a second call is a 404. Requires &#x60;accounts:delete&#x60;.
+   * @param id The account&#39;s identifier, a UUID. (required)
+   * @param name The account&#39;s &#x60;name&#x60;, letter for letter, case included. (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Void> deleteAccountWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull String name, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = deleteAccountRequestBuilder(id, name, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("deleteAccount", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody != null) {
+          localVarResponseBody.readAllBytes();
+        }
+        return new ApiResponse<>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            null
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder deleteAccountRequestBuilder(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull String name, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(400, "Missing the required parameter 'id' when calling deleteAccount");
+    }
+    // verify the required parameter 'name' is set
+    if (name == null) {
+      throw new ApiException(400, "Missing the required parameter 'name' when calling deleteAccount");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/public/v1/accounts/{id}"
+        .replace("{id}", ApiClient.urlEncode(id.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<>();
+    StringJoiner localVarQueryStringJoiner = new StringJoiner("&");
+    String localVarQueryParameterBaseName;
+    localVarQueryParameterBaseName = "name";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("name", name));
+
+    if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
+      StringJoiner queryJoiner = new StringJoiner("&");
+      localVarQueryParams.forEach(p -> queryJoiner.add(p.getName() + '=' + p.getValue()));
+      if (localVarQueryStringJoiner.length() != 0) {
+        queryJoiner.add(localVarQueryStringJoiner.toString());
+      }
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath + '?' + queryJoiner.toString()));
+    } else {
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    }
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("DELETE", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
    * Read one marketplace account
    * One marketplace account of the seller, by its identifier. Requires &#x60;accounts:read&#x60;.
    * @param id The account&#39;s identifier, a UUID. (required)
@@ -272,6 +401,228 @@ public class AccountsApi {
     localVarRequestBuilder.header("Accept", "application/json");
 
     localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * Read the Vitrine of a Vinted account
+   * The Vitrine of one of the seller&#39;s Vinted accounts, as the app&#39;s accounts page shows it: whether it runs and until when, the automatic Vitrine, whether the app&#39;s button can buy one now, and the history with what each one cost. The Vitrine (closet promotion) puts up to 15 listings of a Vinted account at the top of Vinted&#39;s catalogue for 7 days, for a price Vinted sets for each seller and charges to the seller. The state is the one last read from Vinted (&#x60;readAt&#x60;): &#x60;active&#x60; is &#x60;null&#x60; when it is unknown, never « not in the Vitrine ». An account that is not Vinted is refused (&#x60;closet_promotion_refused&#x60;, &#x60;params.reason&#x60; &#x3D; &#x60;NOT_SUPPORTED&#x60;). No price of the next Vitrine: the app shows none before the purchase. Requires &#x60;accounts:read&#x60;.
+   * @param id The account&#39;s identifier, a UUID. (required)
+   * @return ClosetPromotion
+   * @throws ApiException if fails to make API call
+   */
+  public ClosetPromotion getClosetPromotion(@jakarta.annotation.Nonnull UUID id) throws ApiException {
+    return getClosetPromotion(id, null);
+  }
+
+  /**
+   * Read the Vitrine of a Vinted account
+   * The Vitrine of one of the seller&#39;s Vinted accounts, as the app&#39;s accounts page shows it: whether it runs and until when, the automatic Vitrine, whether the app&#39;s button can buy one now, and the history with what each one cost. The Vitrine (closet promotion) puts up to 15 listings of a Vinted account at the top of Vinted&#39;s catalogue for 7 days, for a price Vinted sets for each seller and charges to the seller. The state is the one last read from Vinted (&#x60;readAt&#x60;): &#x60;active&#x60; is &#x60;null&#x60; when it is unknown, never « not in the Vitrine ». An account that is not Vinted is refused (&#x60;closet_promotion_refused&#x60;, &#x60;params.reason&#x60; &#x3D; &#x60;NOT_SUPPORTED&#x60;). No price of the next Vitrine: the app shows none before the purchase. Requires &#x60;accounts:read&#x60;.
+   * @param id The account&#39;s identifier, a UUID. (required)
+   * @param headers Optional headers to include in the request
+   * @return ClosetPromotion
+   * @throws ApiException if fails to make API call
+   */
+  public ClosetPromotion getClosetPromotion(@jakarta.annotation.Nonnull UUID id, Map<String, String> headers) throws ApiException {
+    ApiResponse<ClosetPromotion> localVarResponse = getClosetPromotionWithHttpInfo(id, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Read the Vitrine of a Vinted account
+   * The Vitrine of one of the seller&#39;s Vinted accounts, as the app&#39;s accounts page shows it: whether it runs and until when, the automatic Vitrine, whether the app&#39;s button can buy one now, and the history with what each one cost. The Vitrine (closet promotion) puts up to 15 listings of a Vinted account at the top of Vinted&#39;s catalogue for 7 days, for a price Vinted sets for each seller and charges to the seller. The state is the one last read from Vinted (&#x60;readAt&#x60;): &#x60;active&#x60; is &#x60;null&#x60; when it is unknown, never « not in the Vitrine ». An account that is not Vinted is refused (&#x60;closet_promotion_refused&#x60;, &#x60;params.reason&#x60; &#x3D; &#x60;NOT_SUPPORTED&#x60;). No price of the next Vitrine: the app shows none before the purchase. Requires &#x60;accounts:read&#x60;.
+   * @param id The account&#39;s identifier, a UUID. (required)
+   * @return ApiResponse&lt;ClosetPromotion&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ClosetPromotion> getClosetPromotionWithHttpInfo(@jakarta.annotation.Nonnull UUID id) throws ApiException {
+    return getClosetPromotionWithHttpInfo(id, null);
+  }
+
+  /**
+   * Read the Vitrine of a Vinted account
+   * The Vitrine of one of the seller&#39;s Vinted accounts, as the app&#39;s accounts page shows it: whether it runs and until when, the automatic Vitrine, whether the app&#39;s button can buy one now, and the history with what each one cost. The Vitrine (closet promotion) puts up to 15 listings of a Vinted account at the top of Vinted&#39;s catalogue for 7 days, for a price Vinted sets for each seller and charges to the seller. The state is the one last read from Vinted (&#x60;readAt&#x60;): &#x60;active&#x60; is &#x60;null&#x60; when it is unknown, never « not in the Vitrine ». An account that is not Vinted is refused (&#x60;closet_promotion_refused&#x60;, &#x60;params.reason&#x60; &#x3D; &#x60;NOT_SUPPORTED&#x60;). No price of the next Vitrine: the app shows none before the purchase. Requires &#x60;accounts:read&#x60;.
+   * @param id The account&#39;s identifier, a UUID. (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;ClosetPromotion&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ClosetPromotion> getClosetPromotionWithHttpInfo(@jakarta.annotation.Nonnull UUID id, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = getClosetPromotionRequestBuilder(id, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("getClosetPromotion", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<ClosetPromotion>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        ClosetPromotion responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<ClosetPromotion>() {});
+        
+
+        return new ApiResponse<ClosetPromotion>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder getClosetPromotionRequestBuilder(@jakarta.annotation.Nonnull UUID id, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(400, "Missing the required parameter 'id' when calling getClosetPromotion");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/public/v1/accounts/{id}/closet-promotion"
+        .replace("{id}", ApiClient.urlEncode(id.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * Lift the listing restriction of a marketplace account
+   * Lifts the listing restriction ControlResell still holds on one of the seller&#39;s marketplace accounts (&#x60;restrictedUntil&#x60; in the future), exactly as the app&#39;s « lift the restriction » button and the MCP tool &#x60;clear_account_restriction&#x60; do, when the marketplace has already lifted it on its side (an appeal won, say). Publishing resumes on the account if its &#x60;status&#x60; is &#x60;CONNECTED&#x60;: lifting it reconnects nothing. If the marketplace still restricts it, the next publication fails and the restriction comes back on its own. No restriction running (none, or a &#x60;restrictedUntil&#x60; already past) is refused (&#x60;409 account_not_restricted&#x60;), nothing written. No &#x60;Idempotency-Key&#x60; is needed: a second call is that 409. Requires &#x60;accounts:write&#x60;.
+   * @param id The account&#39;s identifier, a UUID. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void liftAccountRestriction(@jakarta.annotation.Nonnull UUID id) throws ApiException {
+    liftAccountRestriction(id, null);
+  }
+
+  /**
+   * Lift the listing restriction of a marketplace account
+   * Lifts the listing restriction ControlResell still holds on one of the seller&#39;s marketplace accounts (&#x60;restrictedUntil&#x60; in the future), exactly as the app&#39;s « lift the restriction » button and the MCP tool &#x60;clear_account_restriction&#x60; do, when the marketplace has already lifted it on its side (an appeal won, say). Publishing resumes on the account if its &#x60;status&#x60; is &#x60;CONNECTED&#x60;: lifting it reconnects nothing. If the marketplace still restricts it, the next publication fails and the restriction comes back on its own. No restriction running (none, or a &#x60;restrictedUntil&#x60; already past) is refused (&#x60;409 account_not_restricted&#x60;), nothing written. No &#x60;Idempotency-Key&#x60; is needed: a second call is that 409. Requires &#x60;accounts:write&#x60;.
+   * @param id The account&#39;s identifier, a UUID. (required)
+   * @param headers Optional headers to include in the request
+   * @throws ApiException if fails to make API call
+   */
+  public void liftAccountRestriction(@jakarta.annotation.Nonnull UUID id, Map<String, String> headers) throws ApiException {
+    liftAccountRestrictionWithHttpInfo(id, headers);
+  }
+
+  /**
+   * Lift the listing restriction of a marketplace account
+   * Lifts the listing restriction ControlResell still holds on one of the seller&#39;s marketplace accounts (&#x60;restrictedUntil&#x60; in the future), exactly as the app&#39;s « lift the restriction » button and the MCP tool &#x60;clear_account_restriction&#x60; do, when the marketplace has already lifted it on its side (an appeal won, say). Publishing resumes on the account if its &#x60;status&#x60; is &#x60;CONNECTED&#x60;: lifting it reconnects nothing. If the marketplace still restricts it, the next publication fails and the restriction comes back on its own. No restriction running (none, or a &#x60;restrictedUntil&#x60; already past) is refused (&#x60;409 account_not_restricted&#x60;), nothing written. No &#x60;Idempotency-Key&#x60; is needed: a second call is that 409. Requires &#x60;accounts:write&#x60;.
+   * @param id The account&#39;s identifier, a UUID. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Void> liftAccountRestrictionWithHttpInfo(@jakarta.annotation.Nonnull UUID id) throws ApiException {
+    return liftAccountRestrictionWithHttpInfo(id, null);
+  }
+
+  /**
+   * Lift the listing restriction of a marketplace account
+   * Lifts the listing restriction ControlResell still holds on one of the seller&#39;s marketplace accounts (&#x60;restrictedUntil&#x60; in the future), exactly as the app&#39;s « lift the restriction » button and the MCP tool &#x60;clear_account_restriction&#x60; do, when the marketplace has already lifted it on its side (an appeal won, say). Publishing resumes on the account if its &#x60;status&#x60; is &#x60;CONNECTED&#x60;: lifting it reconnects nothing. If the marketplace still restricts it, the next publication fails and the restriction comes back on its own. No restriction running (none, or a &#x60;restrictedUntil&#x60; already past) is refused (&#x60;409 account_not_restricted&#x60;), nothing written. No &#x60;Idempotency-Key&#x60; is needed: a second call is that 409. Requires &#x60;accounts:write&#x60;.
+   * @param id The account&#39;s identifier, a UUID. (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Void> liftAccountRestrictionWithHttpInfo(@jakarta.annotation.Nonnull UUID id, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = liftAccountRestrictionRequestBuilder(id, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("liftAccountRestriction", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody != null) {
+          localVarResponseBody.readAllBytes();
+        }
+        return new ApiResponse<>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            null
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder liftAccountRestrictionRequestBuilder(@jakarta.annotation.Nonnull UUID id, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(400, "Missing the required parameter 'id' when calling liftAccountRestriction");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/public/v1/accounts/{id}/restriction"
+        .replace("{id}", ApiClient.urlEncode(id.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("DELETE", HttpRequest.BodyPublishers.noBody());
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }
@@ -406,6 +757,242 @@ public class AccountsApi {
     localVarRequestBuilder.header("Accept", "application/json");
 
     localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * Switch the automatic Vitrine of a Vinted account on or off
+   * Switches the automatic Vitrine of one of the seller&#39;s Vinted accounts on (&#x60;enabled: true&#x60;) or off (&#x60;enabled: false&#x60;), like the switch of « Vitrine automatique » in the app. On, ControlResell buys a new Vitrine at the end of each one, between 8 h and 21 h (Paris), charged to the seller by Vinted at its price of the day: switching it on with no Vitrine running can buy one within the hour. On needs a Business plan or above (&#x60;closet_promotion_auto_requires_business&#x60;, nothing written) and clears a suspension after a payment failure, even when it is already on, so the purchases start again; off is always allowed and clears it too. Outside a suspension, sending the same value again changes nothing. The Vitrine (closet promotion) puts up to 15 listings of a Vinted account at the top of Vinted&#39;s catalogue for 7 days, for a price Vinted sets for each seller and charges to the seller. The state is the one last read from Vinted (&#x60;readAt&#x60;): &#x60;active&#x60; is &#x60;null&#x60; when it is unknown, never « not in the Vitrine ». An account that is not Vinted is refused (&#x60;closet_promotion_refused&#x60;, &#x60;params.reason&#x60; &#x3D; &#x60;NOT_SUPPORTED&#x60;). Requires &#x60;closet_promotion:write&#x60;.
+   * @param id The account&#39;s identifier, a UUID. (required)
+   * @param closetPromotionAutoRequest  (required)
+   * @return ClosetPromotion
+   * @throws ApiException if fails to make API call
+   */
+  public ClosetPromotion setClosetPromotionAuto(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull ClosetPromotionAutoRequest closetPromotionAutoRequest) throws ApiException {
+    return setClosetPromotionAuto(id, closetPromotionAutoRequest, null);
+  }
+
+  /**
+   * Switch the automatic Vitrine of a Vinted account on or off
+   * Switches the automatic Vitrine of one of the seller&#39;s Vinted accounts on (&#x60;enabled: true&#x60;) or off (&#x60;enabled: false&#x60;), like the switch of « Vitrine automatique » in the app. On, ControlResell buys a new Vitrine at the end of each one, between 8 h and 21 h (Paris), charged to the seller by Vinted at its price of the day: switching it on with no Vitrine running can buy one within the hour. On needs a Business plan or above (&#x60;closet_promotion_auto_requires_business&#x60;, nothing written) and clears a suspension after a payment failure, even when it is already on, so the purchases start again; off is always allowed and clears it too. Outside a suspension, sending the same value again changes nothing. The Vitrine (closet promotion) puts up to 15 listings of a Vinted account at the top of Vinted&#39;s catalogue for 7 days, for a price Vinted sets for each seller and charges to the seller. The state is the one last read from Vinted (&#x60;readAt&#x60;): &#x60;active&#x60; is &#x60;null&#x60; when it is unknown, never « not in the Vitrine ». An account that is not Vinted is refused (&#x60;closet_promotion_refused&#x60;, &#x60;params.reason&#x60; &#x3D; &#x60;NOT_SUPPORTED&#x60;). Requires &#x60;closet_promotion:write&#x60;.
+   * @param id The account&#39;s identifier, a UUID. (required)
+   * @param closetPromotionAutoRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return ClosetPromotion
+   * @throws ApiException if fails to make API call
+   */
+  public ClosetPromotion setClosetPromotionAuto(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull ClosetPromotionAutoRequest closetPromotionAutoRequest, Map<String, String> headers) throws ApiException {
+    ApiResponse<ClosetPromotion> localVarResponse = setClosetPromotionAutoWithHttpInfo(id, closetPromotionAutoRequest, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Switch the automatic Vitrine of a Vinted account on or off
+   * Switches the automatic Vitrine of one of the seller&#39;s Vinted accounts on (&#x60;enabled: true&#x60;) or off (&#x60;enabled: false&#x60;), like the switch of « Vitrine automatique » in the app. On, ControlResell buys a new Vitrine at the end of each one, between 8 h and 21 h (Paris), charged to the seller by Vinted at its price of the day: switching it on with no Vitrine running can buy one within the hour. On needs a Business plan or above (&#x60;closet_promotion_auto_requires_business&#x60;, nothing written) and clears a suspension after a payment failure, even when it is already on, so the purchases start again; off is always allowed and clears it too. Outside a suspension, sending the same value again changes nothing. The Vitrine (closet promotion) puts up to 15 listings of a Vinted account at the top of Vinted&#39;s catalogue for 7 days, for a price Vinted sets for each seller and charges to the seller. The state is the one last read from Vinted (&#x60;readAt&#x60;): &#x60;active&#x60; is &#x60;null&#x60; when it is unknown, never « not in the Vitrine ». An account that is not Vinted is refused (&#x60;closet_promotion_refused&#x60;, &#x60;params.reason&#x60; &#x3D; &#x60;NOT_SUPPORTED&#x60;). Requires &#x60;closet_promotion:write&#x60;.
+   * @param id The account&#39;s identifier, a UUID. (required)
+   * @param closetPromotionAutoRequest  (required)
+   * @return ApiResponse&lt;ClosetPromotion&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ClosetPromotion> setClosetPromotionAutoWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull ClosetPromotionAutoRequest closetPromotionAutoRequest) throws ApiException {
+    return setClosetPromotionAutoWithHttpInfo(id, closetPromotionAutoRequest, null);
+  }
+
+  /**
+   * Switch the automatic Vitrine of a Vinted account on or off
+   * Switches the automatic Vitrine of one of the seller&#39;s Vinted accounts on (&#x60;enabled: true&#x60;) or off (&#x60;enabled: false&#x60;), like the switch of « Vitrine automatique » in the app. On, ControlResell buys a new Vitrine at the end of each one, between 8 h and 21 h (Paris), charged to the seller by Vinted at its price of the day: switching it on with no Vitrine running can buy one within the hour. On needs a Business plan or above (&#x60;closet_promotion_auto_requires_business&#x60;, nothing written) and clears a suspension after a payment failure, even when it is already on, so the purchases start again; off is always allowed and clears it too. Outside a suspension, sending the same value again changes nothing. The Vitrine (closet promotion) puts up to 15 listings of a Vinted account at the top of Vinted&#39;s catalogue for 7 days, for a price Vinted sets for each seller and charges to the seller. The state is the one last read from Vinted (&#x60;readAt&#x60;): &#x60;active&#x60; is &#x60;null&#x60; when it is unknown, never « not in the Vitrine ». An account that is not Vinted is refused (&#x60;closet_promotion_refused&#x60;, &#x60;params.reason&#x60; &#x3D; &#x60;NOT_SUPPORTED&#x60;). Requires &#x60;closet_promotion:write&#x60;.
+   * @param id The account&#39;s identifier, a UUID. (required)
+   * @param closetPromotionAutoRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;ClosetPromotion&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ClosetPromotion> setClosetPromotionAutoWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull ClosetPromotionAutoRequest closetPromotionAutoRequest, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = setClosetPromotionAutoRequestBuilder(id, closetPromotionAutoRequest, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("setClosetPromotionAuto", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<ClosetPromotion>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        ClosetPromotion responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<ClosetPromotion>() {});
+        
+
+        return new ApiResponse<ClosetPromotion>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder setClosetPromotionAutoRequestBuilder(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull ClosetPromotionAutoRequest closetPromotionAutoRequest, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(400, "Missing the required parameter 'id' when calling setClosetPromotionAuto");
+    }
+    // verify the required parameter 'closetPromotionAutoRequest' is set
+    if (closetPromotionAutoRequest == null) {
+      throw new ApiException(400, "Missing the required parameter 'closetPromotionAutoRequest' when calling setClosetPromotionAuto");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/public/v1/accounts/{id}/closet-promotion/auto"
+        .replace("{id}", ApiClient.urlEncode(id.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(closetPromotionAutoRequest);
+      localVarRequestBuilder.method("PUT", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * Unlock a locked marketplace account
+   * Unlocks one of the seller&#39;s marketplace accounts whose &#x60;status&#x60; is &#x60;LOCKED&#x60;, exactly as the app&#39;s « unlock » button and the MCP tool &#x60;unlock_account&#x60; do. The account goes back to &#x60;CONNECTED&#x60; and ControlResell works on it again. If the marketplace really locked or banned it, the next connection locks it again. An account that is not &#x60;LOCKED&#x60; is refused (&#x60;409 account_not_locked&#x60;, its status in &#x60;params.status&#x60;), and so is an unlock while the seller&#39;s subscription is paused (&#x60;409 subscriptions_paused&#x60;) or cannot be checked (&#x60;503 subscriptions_state_unavailable&#x60;): nothing is done. An account deleted while it was being unlocked is a &#x60;404 account_not_found&#x60;. When the connector was asked but the status of the account, still there, could not be saved, the answer is &#x60;500 account_status_not_saved&#x60;: read the account again before retrying. No &#x60;Idempotency-Key&#x60; is needed: a second call is a &#x60;409 account_not_locked&#x60;. Requires &#x60;accounts:write&#x60;.
+   * @param id The account&#39;s identifier, a UUID. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void unlockAccount(@jakarta.annotation.Nonnull UUID id) throws ApiException {
+    unlockAccount(id, null);
+  }
+
+  /**
+   * Unlock a locked marketplace account
+   * Unlocks one of the seller&#39;s marketplace accounts whose &#x60;status&#x60; is &#x60;LOCKED&#x60;, exactly as the app&#39;s « unlock » button and the MCP tool &#x60;unlock_account&#x60; do. The account goes back to &#x60;CONNECTED&#x60; and ControlResell works on it again. If the marketplace really locked or banned it, the next connection locks it again. An account that is not &#x60;LOCKED&#x60; is refused (&#x60;409 account_not_locked&#x60;, its status in &#x60;params.status&#x60;), and so is an unlock while the seller&#39;s subscription is paused (&#x60;409 subscriptions_paused&#x60;) or cannot be checked (&#x60;503 subscriptions_state_unavailable&#x60;): nothing is done. An account deleted while it was being unlocked is a &#x60;404 account_not_found&#x60;. When the connector was asked but the status of the account, still there, could not be saved, the answer is &#x60;500 account_status_not_saved&#x60;: read the account again before retrying. No &#x60;Idempotency-Key&#x60; is needed: a second call is a &#x60;409 account_not_locked&#x60;. Requires &#x60;accounts:write&#x60;.
+   * @param id The account&#39;s identifier, a UUID. (required)
+   * @param headers Optional headers to include in the request
+   * @throws ApiException if fails to make API call
+   */
+  public void unlockAccount(@jakarta.annotation.Nonnull UUID id, Map<String, String> headers) throws ApiException {
+    unlockAccountWithHttpInfo(id, headers);
+  }
+
+  /**
+   * Unlock a locked marketplace account
+   * Unlocks one of the seller&#39;s marketplace accounts whose &#x60;status&#x60; is &#x60;LOCKED&#x60;, exactly as the app&#39;s « unlock » button and the MCP tool &#x60;unlock_account&#x60; do. The account goes back to &#x60;CONNECTED&#x60; and ControlResell works on it again. If the marketplace really locked or banned it, the next connection locks it again. An account that is not &#x60;LOCKED&#x60; is refused (&#x60;409 account_not_locked&#x60;, its status in &#x60;params.status&#x60;), and so is an unlock while the seller&#39;s subscription is paused (&#x60;409 subscriptions_paused&#x60;) or cannot be checked (&#x60;503 subscriptions_state_unavailable&#x60;): nothing is done. An account deleted while it was being unlocked is a &#x60;404 account_not_found&#x60;. When the connector was asked but the status of the account, still there, could not be saved, the answer is &#x60;500 account_status_not_saved&#x60;: read the account again before retrying. No &#x60;Idempotency-Key&#x60; is needed: a second call is a &#x60;409 account_not_locked&#x60;. Requires &#x60;accounts:write&#x60;.
+   * @param id The account&#39;s identifier, a UUID. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Void> unlockAccountWithHttpInfo(@jakarta.annotation.Nonnull UUID id) throws ApiException {
+    return unlockAccountWithHttpInfo(id, null);
+  }
+
+  /**
+   * Unlock a locked marketplace account
+   * Unlocks one of the seller&#39;s marketplace accounts whose &#x60;status&#x60; is &#x60;LOCKED&#x60;, exactly as the app&#39;s « unlock » button and the MCP tool &#x60;unlock_account&#x60; do. The account goes back to &#x60;CONNECTED&#x60; and ControlResell works on it again. If the marketplace really locked or banned it, the next connection locks it again. An account that is not &#x60;LOCKED&#x60; is refused (&#x60;409 account_not_locked&#x60;, its status in &#x60;params.status&#x60;), and so is an unlock while the seller&#39;s subscription is paused (&#x60;409 subscriptions_paused&#x60;) or cannot be checked (&#x60;503 subscriptions_state_unavailable&#x60;): nothing is done. An account deleted while it was being unlocked is a &#x60;404 account_not_found&#x60;. When the connector was asked but the status of the account, still there, could not be saved, the answer is &#x60;500 account_status_not_saved&#x60;: read the account again before retrying. No &#x60;Idempotency-Key&#x60; is needed: a second call is a &#x60;409 account_not_locked&#x60;. Requires &#x60;accounts:write&#x60;.
+   * @param id The account&#39;s identifier, a UUID. (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Void> unlockAccountWithHttpInfo(@jakarta.annotation.Nonnull UUID id, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = unlockAccountRequestBuilder(id, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("unlockAccount", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody != null) {
+          localVarResponseBody.readAllBytes();
+        }
+        return new ApiResponse<>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            null
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder unlockAccountRequestBuilder(@jakarta.annotation.Nonnull UUID id, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(400, "Missing the required parameter 'id' when calling unlockAccount");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/public/v1/accounts/{id}/lock"
+        .replace("{id}", ApiClient.urlEncode(id.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("DELETE", HttpRequest.BodyPublishers.noBody());
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }

@@ -26,6 +26,11 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Arrays;
+import java.util.UUID;
+import org.openapitools.jackson.nullable.JsonNullable;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import org.openapitools.jackson.nullable.JsonNullable;
+import java.util.NoSuchElementException;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -34,12 +39,18 @@ import com.controlresell.sdk.generated.ApiClient;
  * Offer
  */
 @JsonPropertyOrder({
+  Offer.JSON_PROPERTY_ID,
   Offer.JSON_PROPERTY_PRICE,
   Offer.JSON_PROPERTY_ORIGINAL_PRICE,
-  Offer.JSON_PROPERTY_STATUS
+  Offer.JSON_PROPERTY_STATUS,
+  Offer.JSON_PROPERTY_TRANSACTION_ID
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Offer {
+  public static final String JSON_PROPERTY_ID = "id";
+  @jakarta.annotation.Nonnull
+  private UUID id;
+
   public static final String JSON_PROPERTY_PRICE = "price";
   @jakarta.annotation.Nonnull
   private Money price;
@@ -52,8 +63,35 @@ public class Offer {
   @jakarta.annotation.Nonnull
   private String status;
 
+  public static final String JSON_PROPERTY_TRANSACTION_ID = "transactionId";
+  private JsonNullable<UUID> transactionId = JsonNullable.<UUID>undefined();
+
   public Offer() { 
   }
+
+  public Offer id(@jakarta.annotation.Nonnull UUID id) {
+    this.id = id;
+    return this;
+  }
+
+  /**
+   * Get id
+   * @return id
+   */
+  @jakarta.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_ID, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public UUID getId() {
+    return id;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_ID, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setId(@jakarta.annotation.Nonnull UUID id) {
+    this.id = id;
+  }
+
 
   public Offer price(@jakarta.annotation.Nonnull Money price) {
     this.price = price;
@@ -127,6 +165,38 @@ public class Offer {
   }
 
 
+  public Offer transactionId(@jakarta.annotation.Nullable UUID transactionId) {
+    this.transactionId = JsonNullable.<UUID>of(transactionId);
+    return this;
+  }
+
+  /**
+   * Get transactionId
+   * @return transactionId
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+  public UUID getTransactionId() {
+        return transactionId.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_TRANSACTION_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<UUID> getTransactionId_JsonNullable() {
+    return transactionId;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_TRANSACTION_ID)
+  public void setTransactionId_JsonNullable(JsonNullable<UUID> transactionId) {
+    this.transactionId = transactionId;
+  }
+
+  public void setTransactionId(@jakarta.annotation.Nullable UUID transactionId) {
+    this.transactionId = JsonNullable.<UUID>of(transactionId);
+  }
+
+
   /**
    * Return true if this Offer object is equal to o.
    */
@@ -139,23 +209,38 @@ public class Offer {
       return false;
     }
     Offer offer = (Offer) o;
-    return Objects.equals(this.price, offer.price) &&
+    return Objects.equals(this.id, offer.id) &&
+        Objects.equals(this.price, offer.price) &&
         Objects.equals(this.originalPrice, offer.originalPrice) &&
-        Objects.equals(this.status, offer.status);
+        Objects.equals(this.status, offer.status) &&
+        equalsNullable(this.transactionId, offer.transactionId);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(price, originalPrice, status);
+    return Objects.hash(id, price, originalPrice, status, hashCodeNullable(transactionId));
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class Offer {\n");
+    sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    price: ").append(toIndentedString(price)).append("\n");
     sb.append("    originalPrice: ").append(toIndentedString(originalPrice)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    transactionId: ").append(toIndentedString(transactionId)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -200,6 +285,11 @@ public class Offer {
 
     StringJoiner joiner = new StringJoiner("&");
 
+    // add `id` to the URL query string
+    if (getId() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sid%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+    }
+
     // add `price` to the URL query string
     if (getPrice() != null) {
       joiner.add(getPrice().toUrlQueryString(prefix + "price" + suffix));
@@ -213,6 +303,11 @@ public class Offer {
     // add `status` to the URL query string
     if (getStatus() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sstatus%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getStatus()))));
+    }
+
+    // add `transactionId` to the URL query string
+    if (getTransactionId() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%stransactionId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTransactionId()))));
     }
 
     return joiner.toString();

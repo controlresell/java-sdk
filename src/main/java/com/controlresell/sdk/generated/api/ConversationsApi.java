@@ -18,7 +18,10 @@ import com.controlresell.sdk.generated.ApiResponse;
 import com.controlresell.sdk.generated.Configuration;
 import com.controlresell.sdk.generated.Pair;
 
+import com.controlresell.sdk.generated.model.AnswerOfferRequest;
 import com.controlresell.sdk.generated.model.Conversation;
+import com.controlresell.sdk.generated.model.ConversationAiRequest;
+import com.controlresell.sdk.generated.model.ConversationItemPage;
 import com.controlresell.sdk.generated.model.ConversationPage;
 import com.controlresell.sdk.generated.model.ErrorResponse;
 import com.controlresell.sdk.generated.model.Message;
@@ -26,6 +29,8 @@ import com.controlresell.sdk.generated.model.MessagePage;
 import java.time.OffsetDateTime;
 import com.controlresell.sdk.generated.model.SendMessageRequest;
 import com.controlresell.sdk.generated.model.SendOfferRequest;
+import com.controlresell.sdk.generated.model.ShippingExtension;
+import com.controlresell.sdk.generated.model.ShippingExtensionRequest;
 import java.util.UUID;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -171,6 +176,147 @@ public class ConversationsApi {
   }
 
   /**
+   * Accept or decline a buyer&#39;s offer
+   * Accepts (&#x60;accept: true&#x60;) or declines (&#x60;accept: false&#x60;) a buyer&#39;s offer in one of the seller&#39;s conversations, like the « Accepter » / « Refuser » buttons of the app. Accepting fixes the sale price at the offer&#39;s price; neither can be undone. The offer&#39;s status is written at once and the account&#39;s browser does it on the marketplace. &#x60;offerId&#x60; is the &#x60;offer.id&#x60; of a message of the conversation; only a buyer&#39;s offer still &#x60;PENDING&#x60; is answered: an offer already settled another way (the other answer, canceled, expired), or the seller&#39;s own, is a 409 &#x60;offer_not_pending&#x60;. The same answer sent again goes to the marketplace again, as from the app: this is how an answer whose job failed is retried. Requires &#x60;conversations:write&#x60;.
+   * @param id The conversation&#39;s identifier, a UUID. (required)
+   * @param offerId The offer&#39;s identifier, a UUID: the &#x60;offer.id&#x60; of one of the conversation&#39;s messages. (required)
+   * @param answerOfferRequest  (required)
+   * @return Message
+   * @throws ApiException if fails to make API call
+   */
+  public Message answerOffer(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull UUID offerId, @jakarta.annotation.Nonnull AnswerOfferRequest answerOfferRequest) throws ApiException {
+    return answerOffer(id, offerId, answerOfferRequest, null);
+  }
+
+  /**
+   * Accept or decline a buyer&#39;s offer
+   * Accepts (&#x60;accept: true&#x60;) or declines (&#x60;accept: false&#x60;) a buyer&#39;s offer in one of the seller&#39;s conversations, like the « Accepter » / « Refuser » buttons of the app. Accepting fixes the sale price at the offer&#39;s price; neither can be undone. The offer&#39;s status is written at once and the account&#39;s browser does it on the marketplace. &#x60;offerId&#x60; is the &#x60;offer.id&#x60; of a message of the conversation; only a buyer&#39;s offer still &#x60;PENDING&#x60; is answered: an offer already settled another way (the other answer, canceled, expired), or the seller&#39;s own, is a 409 &#x60;offer_not_pending&#x60;. The same answer sent again goes to the marketplace again, as from the app: this is how an answer whose job failed is retried. Requires &#x60;conversations:write&#x60;.
+   * @param id The conversation&#39;s identifier, a UUID. (required)
+   * @param offerId The offer&#39;s identifier, a UUID: the &#x60;offer.id&#x60; of one of the conversation&#39;s messages. (required)
+   * @param answerOfferRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return Message
+   * @throws ApiException if fails to make API call
+   */
+  public Message answerOffer(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull UUID offerId, @jakarta.annotation.Nonnull AnswerOfferRequest answerOfferRequest, Map<String, String> headers) throws ApiException {
+    ApiResponse<Message> localVarResponse = answerOfferWithHttpInfo(id, offerId, answerOfferRequest, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Accept or decline a buyer&#39;s offer
+   * Accepts (&#x60;accept: true&#x60;) or declines (&#x60;accept: false&#x60;) a buyer&#39;s offer in one of the seller&#39;s conversations, like the « Accepter » / « Refuser » buttons of the app. Accepting fixes the sale price at the offer&#39;s price; neither can be undone. The offer&#39;s status is written at once and the account&#39;s browser does it on the marketplace. &#x60;offerId&#x60; is the &#x60;offer.id&#x60; of a message of the conversation; only a buyer&#39;s offer still &#x60;PENDING&#x60; is answered: an offer already settled another way (the other answer, canceled, expired), or the seller&#39;s own, is a 409 &#x60;offer_not_pending&#x60;. The same answer sent again goes to the marketplace again, as from the app: this is how an answer whose job failed is retried. Requires &#x60;conversations:write&#x60;.
+   * @param id The conversation&#39;s identifier, a UUID. (required)
+   * @param offerId The offer&#39;s identifier, a UUID: the &#x60;offer.id&#x60; of one of the conversation&#39;s messages. (required)
+   * @param answerOfferRequest  (required)
+   * @return ApiResponse&lt;Message&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Message> answerOfferWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull UUID offerId, @jakarta.annotation.Nonnull AnswerOfferRequest answerOfferRequest) throws ApiException {
+    return answerOfferWithHttpInfo(id, offerId, answerOfferRequest, null);
+  }
+
+  /**
+   * Accept or decline a buyer&#39;s offer
+   * Accepts (&#x60;accept: true&#x60;) or declines (&#x60;accept: false&#x60;) a buyer&#39;s offer in one of the seller&#39;s conversations, like the « Accepter » / « Refuser » buttons of the app. Accepting fixes the sale price at the offer&#39;s price; neither can be undone. The offer&#39;s status is written at once and the account&#39;s browser does it on the marketplace. &#x60;offerId&#x60; is the &#x60;offer.id&#x60; of a message of the conversation; only a buyer&#39;s offer still &#x60;PENDING&#x60; is answered: an offer already settled another way (the other answer, canceled, expired), or the seller&#39;s own, is a 409 &#x60;offer_not_pending&#x60;. The same answer sent again goes to the marketplace again, as from the app: this is how an answer whose job failed is retried. Requires &#x60;conversations:write&#x60;.
+   * @param id The conversation&#39;s identifier, a UUID. (required)
+   * @param offerId The offer&#39;s identifier, a UUID: the &#x60;offer.id&#x60; of one of the conversation&#39;s messages. (required)
+   * @param answerOfferRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Message&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Message> answerOfferWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull UUID offerId, @jakarta.annotation.Nonnull AnswerOfferRequest answerOfferRequest, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = answerOfferRequestBuilder(id, offerId, answerOfferRequest, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("answerOffer", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<Message>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        Message responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<Message>() {});
+        
+
+        return new ApiResponse<Message>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder answerOfferRequestBuilder(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull UUID offerId, @jakarta.annotation.Nonnull AnswerOfferRequest answerOfferRequest, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(400, "Missing the required parameter 'id' when calling answerOffer");
+    }
+    // verify the required parameter 'offerId' is set
+    if (offerId == null) {
+      throw new ApiException(400, "Missing the required parameter 'offerId' when calling answerOffer");
+    }
+    // verify the required parameter 'answerOfferRequest' is set
+    if (answerOfferRequest == null) {
+      throw new ApiException(400, "Missing the required parameter 'answerOfferRequest' when calling answerOffer");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/public/v1/conversations/{id}/offers/{offerId}"
+        .replace("{id}", ApiClient.urlEncode(id.toString()))
+        .replace("{offerId}", ApiClient.urlEncode(offerId.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(answerOfferRequest);
+      localVarRequestBuilder.method("PUT", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
    * Read one conversation
    * One conversation of the seller, by its identifier. Requires &#x60;conversations:read&#x60;.
    * @param id The conversation&#39;s identifier, a UUID. (required)
@@ -270,6 +416,242 @@ public class ConversationsApi {
     HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
     String localVarPath = "/api/public/v1/conversations/{id}"
+        .replace("{id}", ApiClient.urlEncode(id.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * Read the shipping-deadline extension of a conversation&#39;s sale
+   * Where the extension of the shipping deadline of the sale in one of the seller&#39;s conversations stands, as the conversation&#39;s « Prolonger le délai d&#39;envoi » button of the app reads it. A conversation with several sales to ship is about the oldest one that can still be asked for. On Vinted, a sale still to ship can receive ONE request for more time to ship, ever: Vinted asks the buyer to accept up to 5 more business days (the longest option it offers), and a buyer who refuses leaves the deadline unchanged. The state comes from ControlResell&#39;s data only (Vinted is not read): &#x60;AVAILABLE&#x60; (a Vinted sale still to ship, placed less than 14 days ago, never asked for: &#x60;orderId&#x60; can be asked now), &#x60;IN_PROGRESS&#x60; (sent, Vinted has not answered yet), &#x60;REQUESTED&#x60; (the buyer still has to accept it), &#x60;NOT_ALLOWED&#x60; (Vinted no longer offers it for this sale: nothing was sent), &#x60;UNAVAILABLE&#x60; (nothing to ask for: no sale to ship of less than 14 days, an account not connected or not on Vinted, or a request that kept failing). Requires &#x60;conversations:read&#x60;.
+   * @param id The conversation&#39;s identifier, a UUID. (required)
+   * @return ShippingExtension
+   * @throws ApiException if fails to make API call
+   */
+  public ShippingExtension getShippingExtension(@jakarta.annotation.Nonnull UUID id) throws ApiException {
+    return getShippingExtension(id, null);
+  }
+
+  /**
+   * Read the shipping-deadline extension of a conversation&#39;s sale
+   * Where the extension of the shipping deadline of the sale in one of the seller&#39;s conversations stands, as the conversation&#39;s « Prolonger le délai d&#39;envoi » button of the app reads it. A conversation with several sales to ship is about the oldest one that can still be asked for. On Vinted, a sale still to ship can receive ONE request for more time to ship, ever: Vinted asks the buyer to accept up to 5 more business days (the longest option it offers), and a buyer who refuses leaves the deadline unchanged. The state comes from ControlResell&#39;s data only (Vinted is not read): &#x60;AVAILABLE&#x60; (a Vinted sale still to ship, placed less than 14 days ago, never asked for: &#x60;orderId&#x60; can be asked now), &#x60;IN_PROGRESS&#x60; (sent, Vinted has not answered yet), &#x60;REQUESTED&#x60; (the buyer still has to accept it), &#x60;NOT_ALLOWED&#x60; (Vinted no longer offers it for this sale: nothing was sent), &#x60;UNAVAILABLE&#x60; (nothing to ask for: no sale to ship of less than 14 days, an account not connected or not on Vinted, or a request that kept failing). Requires &#x60;conversations:read&#x60;.
+   * @param id The conversation&#39;s identifier, a UUID. (required)
+   * @param headers Optional headers to include in the request
+   * @return ShippingExtension
+   * @throws ApiException if fails to make API call
+   */
+  public ShippingExtension getShippingExtension(@jakarta.annotation.Nonnull UUID id, Map<String, String> headers) throws ApiException {
+    ApiResponse<ShippingExtension> localVarResponse = getShippingExtensionWithHttpInfo(id, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Read the shipping-deadline extension of a conversation&#39;s sale
+   * Where the extension of the shipping deadline of the sale in one of the seller&#39;s conversations stands, as the conversation&#39;s « Prolonger le délai d&#39;envoi » button of the app reads it. A conversation with several sales to ship is about the oldest one that can still be asked for. On Vinted, a sale still to ship can receive ONE request for more time to ship, ever: Vinted asks the buyer to accept up to 5 more business days (the longest option it offers), and a buyer who refuses leaves the deadline unchanged. The state comes from ControlResell&#39;s data only (Vinted is not read): &#x60;AVAILABLE&#x60; (a Vinted sale still to ship, placed less than 14 days ago, never asked for: &#x60;orderId&#x60; can be asked now), &#x60;IN_PROGRESS&#x60; (sent, Vinted has not answered yet), &#x60;REQUESTED&#x60; (the buyer still has to accept it), &#x60;NOT_ALLOWED&#x60; (Vinted no longer offers it for this sale: nothing was sent), &#x60;UNAVAILABLE&#x60; (nothing to ask for: no sale to ship of less than 14 days, an account not connected or not on Vinted, or a request that kept failing). Requires &#x60;conversations:read&#x60;.
+   * @param id The conversation&#39;s identifier, a UUID. (required)
+   * @return ApiResponse&lt;ShippingExtension&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ShippingExtension> getShippingExtensionWithHttpInfo(@jakarta.annotation.Nonnull UUID id) throws ApiException {
+    return getShippingExtensionWithHttpInfo(id, null);
+  }
+
+  /**
+   * Read the shipping-deadline extension of a conversation&#39;s sale
+   * Where the extension of the shipping deadline of the sale in one of the seller&#39;s conversations stands, as the conversation&#39;s « Prolonger le délai d&#39;envoi » button of the app reads it. A conversation with several sales to ship is about the oldest one that can still be asked for. On Vinted, a sale still to ship can receive ONE request for more time to ship, ever: Vinted asks the buyer to accept up to 5 more business days (the longest option it offers), and a buyer who refuses leaves the deadline unchanged. The state comes from ControlResell&#39;s data only (Vinted is not read): &#x60;AVAILABLE&#x60; (a Vinted sale still to ship, placed less than 14 days ago, never asked for: &#x60;orderId&#x60; can be asked now), &#x60;IN_PROGRESS&#x60; (sent, Vinted has not answered yet), &#x60;REQUESTED&#x60; (the buyer still has to accept it), &#x60;NOT_ALLOWED&#x60; (Vinted no longer offers it for this sale: nothing was sent), &#x60;UNAVAILABLE&#x60; (nothing to ask for: no sale to ship of less than 14 days, an account not connected or not on Vinted, or a request that kept failing). Requires &#x60;conversations:read&#x60;.
+   * @param id The conversation&#39;s identifier, a UUID. (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;ShippingExtension&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ShippingExtension> getShippingExtensionWithHttpInfo(@jakarta.annotation.Nonnull UUID id, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = getShippingExtensionRequestBuilder(id, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("getShippingExtension", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<ShippingExtension>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        ShippingExtension responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<ShippingExtension>() {});
+        
+
+        return new ApiResponse<ShippingExtension>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder getShippingExtensionRequestBuilder(@jakarta.annotation.Nonnull UUID id, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(400, "Missing the required parameter 'id' when calling getShippingExtension");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/public/v1/conversations/{id}/shipping-extension"
+        .replace("{id}", ApiClient.urlEncode(id.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * List the items of a conversation
+   * The seller&#39;s items a conversation is about, in one page (&#x60;nextCursor&#x60; is &#x60;null&#x60;), by identifier: a bundle the buyer made gives all its items. An item comes from a sale of the conversation, an offer or a bundle of it on the marketplace, or was removed from it (&#x60;link&#x60;). Each is a summary: the whole item is &#x60;GET /items/{id}&#x60;, its price is the listing&#39;s price now. The items of an offer&#39;s transaction (&#x60;transactionId&#x60;) are those whose &#x60;transactionIds&#x60; contain it, as known now; the offer&#39;s &#x60;originalPrice&#x60; is the total recorded with it. Requires &#x60;conversations:read&#x60;.
+   * @param id The conversation&#39;s identifier, a UUID. (required)
+   * @return ConversationItemPage
+   * @throws ApiException if fails to make API call
+   */
+  public ConversationItemPage listConversationItems(@jakarta.annotation.Nonnull UUID id) throws ApiException {
+    return listConversationItems(id, null);
+  }
+
+  /**
+   * List the items of a conversation
+   * The seller&#39;s items a conversation is about, in one page (&#x60;nextCursor&#x60; is &#x60;null&#x60;), by identifier: a bundle the buyer made gives all its items. An item comes from a sale of the conversation, an offer or a bundle of it on the marketplace, or was removed from it (&#x60;link&#x60;). Each is a summary: the whole item is &#x60;GET /items/{id}&#x60;, its price is the listing&#39;s price now. The items of an offer&#39;s transaction (&#x60;transactionId&#x60;) are those whose &#x60;transactionIds&#x60; contain it, as known now; the offer&#39;s &#x60;originalPrice&#x60; is the total recorded with it. Requires &#x60;conversations:read&#x60;.
+   * @param id The conversation&#39;s identifier, a UUID. (required)
+   * @param headers Optional headers to include in the request
+   * @return ConversationItemPage
+   * @throws ApiException if fails to make API call
+   */
+  public ConversationItemPage listConversationItems(@jakarta.annotation.Nonnull UUID id, Map<String, String> headers) throws ApiException {
+    ApiResponse<ConversationItemPage> localVarResponse = listConversationItemsWithHttpInfo(id, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * List the items of a conversation
+   * The seller&#39;s items a conversation is about, in one page (&#x60;nextCursor&#x60; is &#x60;null&#x60;), by identifier: a bundle the buyer made gives all its items. An item comes from a sale of the conversation, an offer or a bundle of it on the marketplace, or was removed from it (&#x60;link&#x60;). Each is a summary: the whole item is &#x60;GET /items/{id}&#x60;, its price is the listing&#39;s price now. The items of an offer&#39;s transaction (&#x60;transactionId&#x60;) are those whose &#x60;transactionIds&#x60; contain it, as known now; the offer&#39;s &#x60;originalPrice&#x60; is the total recorded with it. Requires &#x60;conversations:read&#x60;.
+   * @param id The conversation&#39;s identifier, a UUID. (required)
+   * @return ApiResponse&lt;ConversationItemPage&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ConversationItemPage> listConversationItemsWithHttpInfo(@jakarta.annotation.Nonnull UUID id) throws ApiException {
+    return listConversationItemsWithHttpInfo(id, null);
+  }
+
+  /**
+   * List the items of a conversation
+   * The seller&#39;s items a conversation is about, in one page (&#x60;nextCursor&#x60; is &#x60;null&#x60;), by identifier: a bundle the buyer made gives all its items. An item comes from a sale of the conversation, an offer or a bundle of it on the marketplace, or was removed from it (&#x60;link&#x60;). Each is a summary: the whole item is &#x60;GET /items/{id}&#x60;, its price is the listing&#39;s price now. The items of an offer&#39;s transaction (&#x60;transactionId&#x60;) are those whose &#x60;transactionIds&#x60; contain it, as known now; the offer&#39;s &#x60;originalPrice&#x60; is the total recorded with it. Requires &#x60;conversations:read&#x60;.
+   * @param id The conversation&#39;s identifier, a UUID. (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;ConversationItemPage&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ConversationItemPage> listConversationItemsWithHttpInfo(@jakarta.annotation.Nonnull UUID id, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = listConversationItemsRequestBuilder(id, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("listConversationItems", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<ConversationItemPage>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        ConversationItemPage responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<ConversationItemPage>() {});
+        
+
+        return new ApiResponse<ConversationItemPage>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder listConversationItemsRequestBuilder(@jakarta.annotation.Nonnull UUID id, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(400, "Missing the required parameter 'id' when calling listConversationItems");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/public/v1/conversations/{id}/items"
         .replace("{id}", ApiClient.urlEncode(id.toString()));
 
     localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
@@ -620,6 +1002,149 @@ public class ConversationsApi {
   }
 
   /**
+   * Ask Vinted for more time to ship a sale
+   * Asks Vinted now for more time to ship the sale &#x60;orderId&#x60; of one of the seller&#39;s conversations, like the conversation&#39;s « Prolonger le délai d&#39;envoi » button of the app once confirmed: the sale&#39;s only request, which cannot be taken back; a message also goes to the buyer when the seller&#39;s automatic answers are on. Only the sale &#x60;GET&#x60; gives as &#x60;AVAILABLE&#x60; is asked for: another one, or nothing to ask for, is a 409 &#x60;shipping_extension_unavailable&#x60;, nothing sent, with where the named sale stands in &#x60;error.params&#x60; (&#x60;state&#x60;, &#x60;orderId&#x60;) and &#x60;saleToAsk&#x60; when the conversation&#39;s sale to ask for is now another one, which the seller has to confirm. The answer is &#x60;IN_PROGRESS&#x60;: read &#x60;GET&#x60; again later for Vinted&#39;s answer. On Vinted, a sale still to ship can receive ONE request for more time to ship, ever: Vinted asks the buyer to accept up to 5 more business days (the longest option it offers), and a buyer who refuses leaves the deadline unchanged. The state comes from ControlResell&#39;s data only (Vinted is not read): &#x60;AVAILABLE&#x60; (a Vinted sale still to ship, placed less than 14 days ago, never asked for: &#x60;orderId&#x60; can be asked now), &#x60;IN_PROGRESS&#x60; (sent, Vinted has not answered yet), &#x60;REQUESTED&#x60; (the buyer still has to accept it), &#x60;NOT_ALLOWED&#x60; (Vinted no longer offers it for this sale: nothing was sent), &#x60;UNAVAILABLE&#x60; (nothing to ask for: no sale to ship of less than 14 days, an account not connected or not on Vinted, or a request that kept failing). Requires &#x60;conversations:write&#x60; and an &#x60;Idempotency-Key&#x60;.
+   * @param id The conversation&#39;s identifier, a UUID. (required)
+   * @param idempotencyKey 1 to 255 characters, unique per write: a retry with the same key and the same request answers the first response again (&#x60;Idempotent-Replayed: true&#x60;), without running the write twice. (required)
+   * @param shippingExtensionRequest  (required)
+   * @return ShippingExtension
+   * @throws ApiException if fails to make API call
+   */
+  public ShippingExtension requestShippingExtension(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull String idempotencyKey, @jakarta.annotation.Nonnull ShippingExtensionRequest shippingExtensionRequest) throws ApiException {
+    return requestShippingExtension(id, idempotencyKey, shippingExtensionRequest, null);
+  }
+
+  /**
+   * Ask Vinted for more time to ship a sale
+   * Asks Vinted now for more time to ship the sale &#x60;orderId&#x60; of one of the seller&#39;s conversations, like the conversation&#39;s « Prolonger le délai d&#39;envoi » button of the app once confirmed: the sale&#39;s only request, which cannot be taken back; a message also goes to the buyer when the seller&#39;s automatic answers are on. Only the sale &#x60;GET&#x60; gives as &#x60;AVAILABLE&#x60; is asked for: another one, or nothing to ask for, is a 409 &#x60;shipping_extension_unavailable&#x60;, nothing sent, with where the named sale stands in &#x60;error.params&#x60; (&#x60;state&#x60;, &#x60;orderId&#x60;) and &#x60;saleToAsk&#x60; when the conversation&#39;s sale to ask for is now another one, which the seller has to confirm. The answer is &#x60;IN_PROGRESS&#x60;: read &#x60;GET&#x60; again later for Vinted&#39;s answer. On Vinted, a sale still to ship can receive ONE request for more time to ship, ever: Vinted asks the buyer to accept up to 5 more business days (the longest option it offers), and a buyer who refuses leaves the deadline unchanged. The state comes from ControlResell&#39;s data only (Vinted is not read): &#x60;AVAILABLE&#x60; (a Vinted sale still to ship, placed less than 14 days ago, never asked for: &#x60;orderId&#x60; can be asked now), &#x60;IN_PROGRESS&#x60; (sent, Vinted has not answered yet), &#x60;REQUESTED&#x60; (the buyer still has to accept it), &#x60;NOT_ALLOWED&#x60; (Vinted no longer offers it for this sale: nothing was sent), &#x60;UNAVAILABLE&#x60; (nothing to ask for: no sale to ship of less than 14 days, an account not connected or not on Vinted, or a request that kept failing). Requires &#x60;conversations:write&#x60; and an &#x60;Idempotency-Key&#x60;.
+   * @param id The conversation&#39;s identifier, a UUID. (required)
+   * @param idempotencyKey 1 to 255 characters, unique per write: a retry with the same key and the same request answers the first response again (&#x60;Idempotent-Replayed: true&#x60;), without running the write twice. (required)
+   * @param shippingExtensionRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return ShippingExtension
+   * @throws ApiException if fails to make API call
+   */
+  public ShippingExtension requestShippingExtension(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull String idempotencyKey, @jakarta.annotation.Nonnull ShippingExtensionRequest shippingExtensionRequest, Map<String, String> headers) throws ApiException {
+    ApiResponse<ShippingExtension> localVarResponse = requestShippingExtensionWithHttpInfo(id, idempotencyKey, shippingExtensionRequest, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Ask Vinted for more time to ship a sale
+   * Asks Vinted now for more time to ship the sale &#x60;orderId&#x60; of one of the seller&#39;s conversations, like the conversation&#39;s « Prolonger le délai d&#39;envoi » button of the app once confirmed: the sale&#39;s only request, which cannot be taken back; a message also goes to the buyer when the seller&#39;s automatic answers are on. Only the sale &#x60;GET&#x60; gives as &#x60;AVAILABLE&#x60; is asked for: another one, or nothing to ask for, is a 409 &#x60;shipping_extension_unavailable&#x60;, nothing sent, with where the named sale stands in &#x60;error.params&#x60; (&#x60;state&#x60;, &#x60;orderId&#x60;) and &#x60;saleToAsk&#x60; when the conversation&#39;s sale to ask for is now another one, which the seller has to confirm. The answer is &#x60;IN_PROGRESS&#x60;: read &#x60;GET&#x60; again later for Vinted&#39;s answer. On Vinted, a sale still to ship can receive ONE request for more time to ship, ever: Vinted asks the buyer to accept up to 5 more business days (the longest option it offers), and a buyer who refuses leaves the deadline unchanged. The state comes from ControlResell&#39;s data only (Vinted is not read): &#x60;AVAILABLE&#x60; (a Vinted sale still to ship, placed less than 14 days ago, never asked for: &#x60;orderId&#x60; can be asked now), &#x60;IN_PROGRESS&#x60; (sent, Vinted has not answered yet), &#x60;REQUESTED&#x60; (the buyer still has to accept it), &#x60;NOT_ALLOWED&#x60; (Vinted no longer offers it for this sale: nothing was sent), &#x60;UNAVAILABLE&#x60; (nothing to ask for: no sale to ship of less than 14 days, an account not connected or not on Vinted, or a request that kept failing). Requires &#x60;conversations:write&#x60; and an &#x60;Idempotency-Key&#x60;.
+   * @param id The conversation&#39;s identifier, a UUID. (required)
+   * @param idempotencyKey 1 to 255 characters, unique per write: a retry with the same key and the same request answers the first response again (&#x60;Idempotent-Replayed: true&#x60;), without running the write twice. (required)
+   * @param shippingExtensionRequest  (required)
+   * @return ApiResponse&lt;ShippingExtension&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ShippingExtension> requestShippingExtensionWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull String idempotencyKey, @jakarta.annotation.Nonnull ShippingExtensionRequest shippingExtensionRequest) throws ApiException {
+    return requestShippingExtensionWithHttpInfo(id, idempotencyKey, shippingExtensionRequest, null);
+  }
+
+  /**
+   * Ask Vinted for more time to ship a sale
+   * Asks Vinted now for more time to ship the sale &#x60;orderId&#x60; of one of the seller&#39;s conversations, like the conversation&#39;s « Prolonger le délai d&#39;envoi » button of the app once confirmed: the sale&#39;s only request, which cannot be taken back; a message also goes to the buyer when the seller&#39;s automatic answers are on. Only the sale &#x60;GET&#x60; gives as &#x60;AVAILABLE&#x60; is asked for: another one, or nothing to ask for, is a 409 &#x60;shipping_extension_unavailable&#x60;, nothing sent, with where the named sale stands in &#x60;error.params&#x60; (&#x60;state&#x60;, &#x60;orderId&#x60;) and &#x60;saleToAsk&#x60; when the conversation&#39;s sale to ask for is now another one, which the seller has to confirm. The answer is &#x60;IN_PROGRESS&#x60;: read &#x60;GET&#x60; again later for Vinted&#39;s answer. On Vinted, a sale still to ship can receive ONE request for more time to ship, ever: Vinted asks the buyer to accept up to 5 more business days (the longest option it offers), and a buyer who refuses leaves the deadline unchanged. The state comes from ControlResell&#39;s data only (Vinted is not read): &#x60;AVAILABLE&#x60; (a Vinted sale still to ship, placed less than 14 days ago, never asked for: &#x60;orderId&#x60; can be asked now), &#x60;IN_PROGRESS&#x60; (sent, Vinted has not answered yet), &#x60;REQUESTED&#x60; (the buyer still has to accept it), &#x60;NOT_ALLOWED&#x60; (Vinted no longer offers it for this sale: nothing was sent), &#x60;UNAVAILABLE&#x60; (nothing to ask for: no sale to ship of less than 14 days, an account not connected or not on Vinted, or a request that kept failing). Requires &#x60;conversations:write&#x60; and an &#x60;Idempotency-Key&#x60;.
+   * @param id The conversation&#39;s identifier, a UUID. (required)
+   * @param idempotencyKey 1 to 255 characters, unique per write: a retry with the same key and the same request answers the first response again (&#x60;Idempotent-Replayed: true&#x60;), without running the write twice. (required)
+   * @param shippingExtensionRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;ShippingExtension&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ShippingExtension> requestShippingExtensionWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull String idempotencyKey, @jakarta.annotation.Nonnull ShippingExtensionRequest shippingExtensionRequest, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = requestShippingExtensionRequestBuilder(id, idempotencyKey, shippingExtensionRequest, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("requestShippingExtension", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<ShippingExtension>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        ShippingExtension responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<ShippingExtension>() {});
+        
+
+        return new ApiResponse<ShippingExtension>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder requestShippingExtensionRequestBuilder(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull String idempotencyKey, @jakarta.annotation.Nonnull ShippingExtensionRequest shippingExtensionRequest, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(400, "Missing the required parameter 'id' when calling requestShippingExtension");
+    }
+    // verify the required parameter 'idempotencyKey' is set
+    if (idempotencyKey == null) {
+      throw new ApiException(400, "Missing the required parameter 'idempotencyKey' when calling requestShippingExtension");
+    }
+    // verify the required parameter 'shippingExtensionRequest' is set
+    if (shippingExtensionRequest == null) {
+      throw new ApiException(400, "Missing the required parameter 'shippingExtensionRequest' when calling requestShippingExtension");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/public/v1/conversations/{id}/shipping-extension"
+        .replace("{id}", ApiClient.urlEncode(id.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    if (idempotencyKey != null) {
+      localVarRequestBuilder.header("Idempotency-Key", idempotencyKey.toString());
+    }
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(shippingExtensionRequest);
+      localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
    * Send a message to the buyer
    * Sends a text message in one of the seller&#39;s conversations. The message is created at once and sent by the account&#39;s browser: its &#x60;status&#x60; follows the sending (read it on &#x60;GET /conversations/{id}/messages&#x60;). Requires &#x60;conversations:write&#x60; and an &#x60;Idempotency-Key&#x60;.
    * @param id The conversation&#39;s identifier, a UUID. (required)
@@ -891,6 +1416,138 @@ public class ConversationsApi {
     try {
       byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(sendOfferRequest);
       localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * Turn the AI on or off in a conversation
+   * Turns the AI on (&#x60;enabled: true&#x60;) or off (&#x60;enabled: false&#x60;) in one of the seller&#39;s conversations, like the AI switch of the conversation in the app: off, the AI writes nothing more to this buyer; the other conversations keep the seller&#39;s settings. Sending the same value again changes nothing. Requires &#x60;conversations:write&#x60;.
+   * @param id The conversation&#39;s identifier, a UUID. (required)
+   * @param conversationAiRequest  (required)
+   * @return Conversation
+   * @throws ApiException if fails to make API call
+   */
+  public Conversation setConversationAi(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull ConversationAiRequest conversationAiRequest) throws ApiException {
+    return setConversationAi(id, conversationAiRequest, null);
+  }
+
+  /**
+   * Turn the AI on or off in a conversation
+   * Turns the AI on (&#x60;enabled: true&#x60;) or off (&#x60;enabled: false&#x60;) in one of the seller&#39;s conversations, like the AI switch of the conversation in the app: off, the AI writes nothing more to this buyer; the other conversations keep the seller&#39;s settings. Sending the same value again changes nothing. Requires &#x60;conversations:write&#x60;.
+   * @param id The conversation&#39;s identifier, a UUID. (required)
+   * @param conversationAiRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return Conversation
+   * @throws ApiException if fails to make API call
+   */
+  public Conversation setConversationAi(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull ConversationAiRequest conversationAiRequest, Map<String, String> headers) throws ApiException {
+    ApiResponse<Conversation> localVarResponse = setConversationAiWithHttpInfo(id, conversationAiRequest, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Turn the AI on or off in a conversation
+   * Turns the AI on (&#x60;enabled: true&#x60;) or off (&#x60;enabled: false&#x60;) in one of the seller&#39;s conversations, like the AI switch of the conversation in the app: off, the AI writes nothing more to this buyer; the other conversations keep the seller&#39;s settings. Sending the same value again changes nothing. Requires &#x60;conversations:write&#x60;.
+   * @param id The conversation&#39;s identifier, a UUID. (required)
+   * @param conversationAiRequest  (required)
+   * @return ApiResponse&lt;Conversation&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Conversation> setConversationAiWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull ConversationAiRequest conversationAiRequest) throws ApiException {
+    return setConversationAiWithHttpInfo(id, conversationAiRequest, null);
+  }
+
+  /**
+   * Turn the AI on or off in a conversation
+   * Turns the AI on (&#x60;enabled: true&#x60;) or off (&#x60;enabled: false&#x60;) in one of the seller&#39;s conversations, like the AI switch of the conversation in the app: off, the AI writes nothing more to this buyer; the other conversations keep the seller&#39;s settings. Sending the same value again changes nothing. Requires &#x60;conversations:write&#x60;.
+   * @param id The conversation&#39;s identifier, a UUID. (required)
+   * @param conversationAiRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Conversation&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Conversation> setConversationAiWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull ConversationAiRequest conversationAiRequest, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = setConversationAiRequestBuilder(id, conversationAiRequest, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("setConversationAi", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<Conversation>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        Conversation responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<Conversation>() {});
+        
+
+        return new ApiResponse<Conversation>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder setConversationAiRequestBuilder(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull ConversationAiRequest conversationAiRequest, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(400, "Missing the required parameter 'id' when calling setConversationAi");
+    }
+    // verify the required parameter 'conversationAiRequest' is set
+    if (conversationAiRequest == null) {
+      throw new ApiException(400, "Missing the required parameter 'conversationAiRequest' when calling setConversationAi");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/public/v1/conversations/{id}/ai"
+        .replace("{id}", ApiClient.urlEncode(id.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(conversationAiRequest);
+      localVarRequestBuilder.method("PUT", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
     } catch (IOException e) {
       throw new ApiException(e);
     }
